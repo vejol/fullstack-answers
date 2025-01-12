@@ -4,21 +4,19 @@ const Button = ({ handleClick, text }) => {
   return <button onClick={handleClick}>{text}</button>
 }
 
-const StatisticLine = ({ text, value }) => (
-  <>
-    <span>
-      {text} {value}
-    </span>
-    <br />
-  </>
+const StatisticLine = ({ label, value }) => (
+  <tr>
+    <td>{label}</td>
+    <td>{value}</td>
+  </tr>
 )
 
 const Statistics = ({ good, neutral, bad }) => {
-  const total = () => good + neutral + bad
-  const average = () => (good - bad) / total()
-  const positive = () => (100 * good) / total()
+  const total = good + neutral + bad
+  const average = (good - bad) / total
+  const positive = (100 * good) / total
 
-  if (total() === 0) {
+  if (total === 0) {
     return (
       <div>
         <h1>statistics</h1>
@@ -30,12 +28,16 @@ const Statistics = ({ good, neutral, bad }) => {
   return (
     <div>
       <h1>statistics</h1>
-      <StatisticLine text="good" value={good} />
-      <StatisticLine text="neutral" value={neutral} />
-      <StatisticLine text="bad" value={bad} />
-      <StatisticLine text="all" value={total()} />
-      <StatisticLine text="average" value={average()} />
-      <StatisticLine text="positive" value={positive()} />
+      <table>
+        <tbody>
+          <StatisticLine label="good" value={good} />
+          <StatisticLine label="neutral" value={neutral} />
+          <StatisticLine label="bad" value={bad} />
+          <StatisticLine label="all" value={total} />
+          <StatisticLine label="average" value={average} />
+          <StatisticLine label="positive" value={positive + ' %'} />
+        </tbody>
+      </table>
     </div>
   )
 }
