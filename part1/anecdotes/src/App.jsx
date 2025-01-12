@@ -12,26 +12,34 @@ const App = () => {
     'The only way to go fast, is to go well.',
   ]
 
-  const [points, setPoints] = useState(Array(anecdotes.length).fill(0))
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
   const [selected, setSelected] = useState(0)
 
-  const handleNextAnecdote = () => {
+  const handleSwitchAnecdote = () => {
     const randomIndex = Math.floor(Math.random() * anecdotes.length)
-    return setSelected(randomIndex)
+    setSelected(randomIndex)
   }
 
   const handleVote = () => {
-    const newPoints = [...points]
-    newPoints[selected] += 1
-    setPoints(newPoints)
+    const newVotes = [...votes]
+    newVotes[selected] += 1
+    setVotes(newVotes)
+  }
+
+  const mostVotes = () => {
+    return votes.indexOf(Math.max(...votes))
   }
 
   return (
     <div>
+      <h1>Anecdote of the day</h1>
       <div>{anecdotes[selected]}</div>
-      <div>has {points[selected]} votes</div>
+      <div>has {votes[selected]} votes</div>
       <button onClick={handleVote}>vote</button>
-      <button onClick={handleNextAnecdote}>next anecdote</button>
+      <button onClick={handleSwitchAnecdote}>next anecdote</button>
+      <h1>Anecdote with most votes</h1>
+      <div>{anecdotes[mostVotes()]}</div>
+      <div>has {votes[mostVotes()]} votes</div>
     </div>
   )
 }
