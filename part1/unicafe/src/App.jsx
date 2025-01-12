@@ -6,6 +6,10 @@ const App = () => {
   const [neutral, setNeutral] = useState(0)
   const [bad, setBad] = useState(0)
 
+  const all = () => good + neutral + bad
+  const average = () => (good - bad) / all()
+  const positive = () => good / all()
+
   return (
     <div>
       <h1>give feedback</h1>
@@ -18,6 +22,12 @@ const App = () => {
       <span>neutral {neutral}</span>
       <br />
       <span>bad {bad}</span>
+      <br />
+      <span>all {all()}</span>
+      <br />
+      <span>average {average()}</span>
+      <br />
+      <span>positive {positive()}</span>
     </div>
   )
 }
