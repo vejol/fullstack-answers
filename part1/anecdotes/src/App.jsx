@@ -12,6 +12,7 @@ const App = () => {
     'The only way to go fast, is to go well.',
   ]
 
+  const [points, setPoints] = useState(Array(anecdotes.length).fill(0))
   const [selected, setSelected] = useState(0)
 
   const handleNextAnecdote = () => {
@@ -19,9 +20,17 @@ const App = () => {
     return setSelected(randomIndex)
   }
 
+  const handleVote = () => {
+    const newPoints = [...points]
+    newPoints[selected] += 1
+    setPoints(newPoints)
+  }
+
   return (
     <div>
       <div>{anecdotes[selected]}</div>
+      <div>has {points[selected]} votes</div>
+      <button onClick={handleVote}>vote</button>
       <button onClick={handleNextAnecdote}>next anecdote</button>
     </div>
   )
