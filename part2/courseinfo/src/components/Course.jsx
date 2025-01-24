@@ -9,20 +9,14 @@ const Part = ({ part }) => (
   </p>
 )
 
-const Total = ({ total }) => (
-  <p>
-    <strong>total of {total} exercises</strong>
-  </p>
-)
+const Total = ({ total }) => <strong>total of {total} exercises</strong>
 
-const Course = ({ course }) => {
-  return (
-    <div>
-      <Header name={course.name} />
-      <Content parts={course.parts} />
-      <Total total={course.parts.reduce((s, p) => s + p.exercises, 0)} />
-    </div>
-  )
-}
+const Course = ({ course }) => (
+  <div>
+    <Header name={course.name} />
+    <Content parts={course.parts} />
+    <Total total={course.parts.reduce((s, p) => s + p.exercises, 0)} />
+  </div>
+)
 
 export default Course
