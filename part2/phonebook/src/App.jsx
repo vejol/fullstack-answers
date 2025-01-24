@@ -10,8 +10,18 @@ const App = () => {
 
   const onAddNew = (event) => {
     event.preventDefault()
-    const newPerson = { name: newName }
-    setPersons(persons.concat([newPerson]))
+
+    const personAlreadyExists = persons.find(
+      (person) => person.name === newName
+    )
+
+    if (personAlreadyExists) {
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
+
+    setPersons(persons.concat({ name: newName }))
+    setNewName('')
   }
 
   return (
