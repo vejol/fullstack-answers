@@ -26,17 +26,39 @@ const App = () => {
       (person) => person.name === newName
     )
     if (personAlreadyExists) {
-      alert(`${newName} is already added to phonebook`)
-      return
+      if (
+        window.confirm(
+          `${newName} is already added to phonebook, replace the old number with a new one?`
+        )
+      ) {
+        personService
+          .replace({ ...personAlreadyExists, number: newNumber })
+          .then((updatedPerson) => {
+            setPersons(
+              persons.map((person) =>
+                person.id !== personAlreadyExists.id ? person : updatedPerson
+              )
+            )
+            setNewName('')
+            setNewNumber('')
+          })
+      }
+    } else {
+      const personObject = { name: newName, number: newNumber }
+      personService.create(personObject).then((createdPerson) => {
+        setPersons(persons.concat(createdPerson))
+        setNewName('')
+        setNewNumber('')
+      })
     }
+  }
 
-    const personObject = { name: newName, number: newNumber }
-
-    personService.create(personObject).then((createdPerson) => {
-      setPersons(persons.concat(createdPerson))
-      setNewName('')
-      setNewNumber('')
-    })
+  const onRemove = (person) => {
+    if (window.confirm(`Delete ${person.name} ?`)) {
+      personService
+        .remove(person.id)
+        .then(() => setPersons(persons.filter((p) => p.id !== person.id)))
+    }
   }
 
   return (
@@ -54,7 +76,7 @@ const App = () => {
       />
 
       <h2>Numbers</h2>
-      <Persons persons={personsToShow} />
+      <Persons persons={personsToShow} onRemove={onRemove} />
     </div>
   )
 }
