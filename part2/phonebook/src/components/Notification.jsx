@@ -1,4 +1,6 @@
-const Notification = ({ message, isError }) => {
+const Notification = ({ notification }) => {
+  const { message, isError } = notification
+
   if (!message) {
     return null
   }

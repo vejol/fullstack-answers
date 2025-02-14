@@ -91,10 +91,7 @@ const App = () => {
   return (
     <div>
       <h1>Phonebook</h1>
-      <Notification
-        message={notification.message}
-        isError={notification.isError}
-      />
+      <Notification notification={notification} />
       <Filter filter={filter} setFilter={setFilter} />
 
       <h2>Add a new</h2>
