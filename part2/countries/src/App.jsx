@@ -49,7 +49,10 @@ const App = () => {
 
     if (matches.length > 1) {
       return matches.map((country) => (
-        <div key={country.name.official}>{country.name.common}</div>
+        <div key={country.name.official}>
+          {country.name.common}
+          <button onClick={() => setFilter(country.name.common)}>show</button>
+        </div>
       ))
     }
 
@@ -65,7 +68,8 @@ const App = () => {
   return (
     <>
       <div>
-        find countries <input type="text" onChange={handleChange} />
+        find countries{' '}
+        <input type="text" value={filter} onChange={handleChange} />
       </div>
       {result()}
     </>
