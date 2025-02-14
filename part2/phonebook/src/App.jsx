@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+
 import Filter from './components/Filter'
-import Persons from './components/Persons'
+import Notification from './components/Notification'
 import PersonForm from './components/PersonForm'
+import Persons from './components/Persons'
 import personService from './services/persons'
 
 const App = () => {
@@ -9,6 +11,7 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
+  const [notification, setNotification] = useState({ message: null })
 
   useEffect(() => {
     personService.getAll().then((initialPersons) => {
@@ -20,50 +23,78 @@ const App = () => {
     person.name.toLowerCase().includes(filter.toLowerCase())
   )
 
-  const onAddNew = (event) => {
-    event.preventDefault()
-    const personAlreadyExists = persons.find(
-      (person) => person.name === newName
+  const clearForm = () => {
+    setNewName('')
+    setNewNumber('')
+  }
+
+  const notifyWith = (message, isError = false) => {
+    setNotification({ message, isError })
+    setTimeout(() => {
+      setNotification({ message: null })
+    }, 5000)
+  }
+
+  const updatePerson = (person) => {
+    const ok = window.confirm(
+      `${newName} is already added to phonebook, replace the old number with a new one?`
     )
-    if (personAlreadyExists) {
-      if (
-        window.confirm(
-          `${newName} is already added to phonebook, replace the old number with a new one?`
-        )
-      ) {
-        personService
-          .replace({ ...personAlreadyExists, number: newNumber })
-          .then((updatedPerson) => {
-            setPersons(
-              persons.map((person) =>
-                person.id !== personAlreadyExists.id ? person : updatedPerson
-              )
-            )
-            setNewName('')
-            setNewNumber('')
-          })
-      }
-    } else {
-      const personObject = { name: newName, number: newNumber }
-      personService.create(personObject).then((createdPerson) => {
-        setPersons(persons.concat(createdPerson))
-        setNewName('')
-        setNewNumber('')
-      })
+    if (ok) {
+      personService
+        .update({ ...person, number: newNumber })
+        .then((updatedPerson) => {
+          setPersons(
+            persons.map((p) => (p.id !== person.id ? p : updatedPerson))
+          )
+          notifyWith(`Phonenumber of ${updatedPerson.name} updated!`)
+          clearForm()
+        })
+        .catch(() => {
+          notifyWith(
+            `Information of ${person.name} has already been removed from server`,
+            true
+          )
+          setPersons(persons.filter((p) => p.name !== person.name))
+        })
     }
   }
 
+  const onAddNew = (event) => {
+    event.preventDefault()
+    const existingPerson = persons.find((p) => p.name === newName)
+
+    if (existingPerson) {
+      updatePerson(existingPerson)
+      return
+    }
+
+    personService
+      .create({ name: newName, number: newNumber })
+      .then((createdPerson) => {
+        setPersons(persons.concat(createdPerson))
+        notifyWith(`Added ${createdPerson.name}`)
+        clearForm()
+      })
+  }
+
   const onRemove = (person) => {
-    if (window.confirm(`Delete ${person.name} ?`)) {
+    const ok = window.confirm(`Delete ${person.name} ?`)
+    if (ok) {
       personService
         .remove(person.id)
         .then(() => setPersons(persons.filter((p) => p.id !== person.id)))
+
+      notifyWith(`Deleted ${person.name}`)
     }
   }
 
   return (
     <div>
       <h1>Phonebook</h1>
+      <Notification
+        message={notification.message}
+        isError={notification.isError}
+      />
       <Filter filter={filter} setFilter={setFilter} />
 
       <h2>Add a new</h2>
