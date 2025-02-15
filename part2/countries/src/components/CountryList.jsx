@@ -6,10 +6,10 @@ const Country = ({ country }) => {
   return (
     <>
       <h1>{country.name.common}</h1>
-      <div>capital {country.capital}</div>
-      <div>area {country.area}</div>
+      <div>Capital {country.capital}</div>
+      <div>Area {country.area}</div>
 
-      <h3>languages:</h3>
+      <h2>Languages</h2>
 
       <ul>
         {languages.map((language) => (
@@ -36,8 +36,8 @@ const CountryList = ({ countries, showCountry }) => {
   if (countries.length > 1) {
     return countries.map((c) => (
       <div key={c.cca3}>
-        {c.name.common}
-        <button onClick={() => showCountry(c.name.common)}>show</button>
+        {c.name.common}{' '}
+        <button onClick={() => showCountry(c.name.common)}>Show</button>
       </div>
     ))
   }
@@ -46,7 +46,7 @@ const CountryList = ({ countries, showCountry }) => {
     return <Country country={countries[0]} />
   }
 
-  return <div>no matches, please try another search</div>
+  return <div>No matches, please try another search</div>
 }
 
 export default CountryList

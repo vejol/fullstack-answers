@@ -23,12 +23,12 @@ const Weather = ({ country }) => {
   return (
     <>
       <h2>Weather in {country.capital}</h2>
-      <div>temperature {weather.main.temp} Celsius</div>
+      <div>Temperature {weather.main.temp} Celsius</div>
       <img
         src={weatherIconUrl}
         alt={`Weather icon of ${weather.weather[0].description}`}
       />
-      <div>wind {weather.wind.speed} m/s</div>
+      <div>Wind {weather.wind.speed} m/s</div>
     </>
   )
 }
