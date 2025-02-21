@@ -55,6 +55,18 @@ app.post('/api/persons', (request, response) => {
   const name = request.body.name
   const number = request.body.number
 
+  if (!name || !number) {
+    return response.status(400).json({ error: 'name or number is missing' })
+  }
+
+  const personExists = persons.find(
+    (p) => p.name.toLowerCase() === name.toLowerCase()
+  )
+
+  if (personExists) {
+    return response.status(400).json({ error: `name must be unique` })
+  }
+
   const person = {
     id: Math.floor(Math.random() * 1000000),
     name,
