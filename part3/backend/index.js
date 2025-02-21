@@ -24,6 +24,16 @@ let persons = [
   },
 ]
 
+app.get('/info', (request, response) => {
+  const currentTime = new Date().toString()
+  const html = `
+    <p>Phonebook has info for ${persons.length} people</p>
+    <p>${currentTime}</p>
+    `
+  response.writeHead(200, { 'Content-Type': 'text/html' })
+  response.end(html)
+})
+
 app.get('/api/persons', (request, response) => {
   response.json(persons)
 })
