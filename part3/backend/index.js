@@ -24,6 +24,8 @@ let persons = [
   },
 ]
 
+app.use(express.json())
+
 app.get('/info', (request, response) => {
   const currentTime = new Date().toString()
   const html = `
@@ -46,6 +48,20 @@ app.get('/api/persons/:id', (request, response) => {
     return response.status(404).end()
   }
 
+  response.json(person)
+})
+
+app.post('/api/persons', (request, response) => {
+  const name = request.body.name
+  const number = request.body.number
+
+  const person = {
+    id: Math.floor(Math.random() * 1000000),
+    name,
+    number,
+  }
+
+  persons = persons.concat(person)
   response.json(person)
 })
 
