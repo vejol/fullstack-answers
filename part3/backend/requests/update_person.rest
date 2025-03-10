@@ -1,0 +1,7 @@
+PUT http://localhost:3001/api/persons/67c4aec3ca7068a972d9cb23
+Content-Type: application/json
+
+{
+  "name": "Kalle Kallonen",
+  "number": "0504400540"
+}
