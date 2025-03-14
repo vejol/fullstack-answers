@@ -75,6 +75,9 @@ const App = () => {
         notifyWith(`Added ${createdPerson.name}`)
         clearForm()
       })
+      .catch((error) => {
+        notifyWith(error.response.data.error, true)
+      })
   }
 
   const onRemove = (person) => {

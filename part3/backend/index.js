@@ -12,6 +12,8 @@ const errorHandler = (error, request, response, next) => {
 
   if (error.name === 'CastError') {
     return response.status(400).send({ error: 'malformatted id' })
+  } else if (error.name === 'ValidationError') {
+    return response.status(400).json({ error: error.message })
   }
 
   next(error)
@@ -54,13 +56,8 @@ app.get('/api/persons/:id', (request, response, next) => {
     .catch((error) => next(error))
 })
 
-app.post('/api/persons', (request, response) => {
-  const name = request.body.name
-  const number = request.body.number
-
-  if (!name || !number) {
-    return response.status(400).json({ error: 'name or number is missing' })
-  }
+app.post('/api/persons', (request, response, next) => {
+  const { name, number } = request.body
 
   const personExists = persons.find(
     (p) => p.name.toLowerCase() === name.toLowerCase()
@@ -71,14 +68,16 @@ app.post('/api/persons', (request, response) => {
   }
 
   const person = new Person({
-    id: Math.floor(Math.random() * 1000000),
     name,
     number,
   })
 
-  person.save().then((savedPerson) => {
-    response.json(savedPerson)
-  })
+  person
+    .save()
+    .then((savedPerson) => {
+      response.json(savedPerson)
+    })
+    .catch((error) => next(error))
 })
 
 app.put('/api/persons/:id', (request, response, next) => {
