@@ -27,12 +27,13 @@ app.use(
 
 app.get('/info', (request, response) => {
   const currentTime = new Date().toString()
-  const html = `
-    <p>Phonebook has info for ${persons.length} people</p>
-    <p>${currentTime}</p>
-    `
-  response.writeHead(200, { 'Content-Type': 'text/html' })
-  response.end(html)
+  Person.countDocuments({}).then((count) => {
+    const html = `
+      <p>Phonebook has info for ${count} people</p>
+      <p>${currentTime}</p>
+      `
+    response.end(html)
+  })
 })
 
 app.get('/api/persons', (request, response) => {
