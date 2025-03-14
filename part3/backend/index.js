@@ -64,7 +64,7 @@ app.post('/api/persons', (request, response, next) => {
   )
 
   if (personExists) {
-    return response.status(400).json({ error: `name must be unique` })
+    return response.status(400).json({ error: 'name must be unique' })
   }
 
   const person = new Person({
