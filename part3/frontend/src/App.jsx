@@ -49,12 +49,16 @@ const App = () => {
           notifyWith(`Phonenumber of ${updatedPerson.name} updated!`)
           clearForm()
         })
-        .catch(() => {
-          notifyWith(
-            `Information of ${person.name} has already been removed from server`,
-            true
-          )
-          setPersons(persons.filter((p) => p.name !== person.name))
+        .catch((error) => {
+          if (error.status === 400) {
+            notifyWith(error.response.data.error, true)
+          } else if (error.status === 404) {
+            notifyWith(
+              `Information of ${person.name} has already been removed from server`,
+              true
+            )
+            setPersons(persons.filter((p) => p.name !== person.name))
+          }
         })
     }
   }

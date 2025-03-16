@@ -5,8 +5,6 @@ const Person = require('./models/person')
 
 const app = express()
 
-let persons = []
-
 const errorHandler = (error, request, response, next) => {
   console.error(error.message)
 
@@ -28,13 +26,13 @@ app.use(
 )
 
 app.get('/info', (request, response) => {
-  const currentTime = new Date().toString()
+  const date = new Date().toString()
   Person.countDocuments({}).then((count) => {
     const html = `
       <p>Phonebook has info for ${count} people</p>
-      <p>${currentTime}</p>
+      <p>${date}</p>
       `
-    response.end(html)
+    response.send(html)
   })
 })
 
@@ -59,14 +57,6 @@ app.get('/api/persons/:id', (request, response, next) => {
 app.post('/api/persons', (request, response, next) => {
   const { name, number } = request.body
 
-  const personExists = persons.find(
-    (p) => p.name.toLowerCase() === name.toLowerCase()
-  )
-
-  if (personExists) {
-    return response.status(400).json({ error: 'name must be unique' })
-  }
-
   const person = new Person({
     name,
     number,
@@ -81,18 +71,20 @@ app.post('/api/persons', (request, response, next) => {
 })
 
 app.put('/api/persons/:id', (request, response, next) => {
-  const person = {
-    name: request.body.name,
-    number: request.body.number,
-  }
+  const { name, number } = request.body
 
-  Person.findByIdAndUpdate(request.params.id, person, { new: true })
-    .then((updatedPerson) => {
-      if (updatedPerson) {
-        response.json(updatedPerson)
-      } else {
+  Person.findById(request.params.id)
+    .then((person) => {
+      if (!person) {
         response.status(404).end()
       }
+
+      person.name = name
+      person.number = number
+
+      return person.save().then((updatedPerson) => {
+        response.json(updatedPerson)
+      })
     })
     .catch((error) => next(error))
 })
