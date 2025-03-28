@@ -79,16 +79,46 @@ describe('list_helper', () => {
   })
 
   describe('favorite blog', () => {
+    test('is empty object when list empty', () => {
+      const result = listHelper.favoriteBlog([])
+      assert.deepStrictEqual(result, {})
+    })
+
     test('when list has only one blog equals with that', () => {
       const result = listHelper.favoriteBlog([blogs[0]])
-
       assert.deepStrictEqual(result, blogs[0])
     })
 
-    test('when list has many blogs equals the correct blog', () => {
+    test('when list has many blogs equals the blog with most likes', () => {
       const result = listHelper.favoriteBlog(blogs)
-
       assert.deepStrictEqual(result, blogs[2])
+    })
+  })
+
+  describe('most blogs', () => {
+    test('is null when list is empty', () => {
+      const result = listHelper.mostBlogs([])
+      assert.strictEqual(result, null)
+    })
+
+    test('when list has one blog equals the author of that blog', () => {
+      const result = listHelper.mostBlogs([blogs[0]])
+      const expectedResult = {
+        author: blogs[0].author,
+        blogs: 1,
+      }
+
+      assert.deepStrictEqual(result, expectedResult)
+    })
+
+    test('when list has many blogs equals the author with most blogs', () => {
+      const result = listHelper.mostBlogs(blogs)
+      const expectedResult = {
+        author: blogs[3].author,
+        blogs: 3,
+      }
+
+      assert.deepStrictEqual(result, expectedResult)
     })
   })
 })
