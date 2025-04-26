@@ -102,6 +102,21 @@ describe('when there are initially some blogs saved', () => {
       assert.strictEqual(blogsAtEnd.length, blogsAtStart.length - 1)
     })
   })
+
+  describe('when modificating a blog', () => {
+    test('likes can be updated', async () => {
+      const blogsAtStart = await helper.blogsInDb()
+      const blog = blogsAtStart[0]
+
+      blog.likes += 1
+
+      await api.put(`/api/blogs/${blog.id}`).send(blog).expect(200)
+
+      const updatedBlog = await Blog.findById(blog.id)
+
+      assert.strictEqual(updatedBlog.likes, blog.likes)
+    })
+  })
 })
 
 after(async () => {

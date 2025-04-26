@@ -18,14 +18,33 @@ blogsRouter.post('/', (request, response) => {
     return response.status(400).send({ error: 'title or url missing' })
   }
 
-  blog.save().then((result) => {
-    response.status(201).json(result)
+  blog.save().then((savedBlog) => {
+    response.status(201).json(savedBlog)
   })
 })
 
 blogsRouter.delete('/:id', async (request, response) => {
   await Blog.findByIdAndDelete(request.params.id)
   response.status(204).end()
+})
+
+blogsRouter.put('/:id', async (request, response) => {
+  const { title, author, url, likes } = request.body
+
+  const blog = await Blog.findById(request.params.id)
+
+  if (!blog) {
+    return response.status(404).end()
+  }
+
+  blog.title = title
+  blog.author = author
+  blog.url = url
+  blog.likes = likes
+
+  const updatedBlog = await blog.save()
+
+  response.json(updatedBlog)
 })
 
 module.exports = blogsRouter
