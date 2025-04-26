@@ -28,7 +28,7 @@ describe('when there are initially some blogs saved', () => {
     test('blog count increases by one and added blog can be found', async () => {
       const newBlog = {
         title: 'Testing Blog API',
-        author: 'Vesa Jolkkonen',
+        author: 'Mark Markkanen',
         url: 'https://testurl.com/',
         likes: 5,
       }
@@ -49,7 +49,7 @@ describe('when there are initially some blogs saved', () => {
     test('likes attribute get default value 0 if not passed with request', async () => {
       const newBlog = {
         title: 'Testing Blog API',
-        author: 'Vesa Jolkkonen',
+        author: 'Mark Markkanen',
         url: 'https://testurl.com/',
       }
 
@@ -67,6 +67,26 @@ describe('when there are initially some blogs saved', () => {
       console.log('added blog', addedBlog)
 
       assert(addedBlog.likes === 0)
+    })
+
+    test('posting a blog without title causes response 400', async () => {
+      const newBlog = {
+        author: 'Mark Markkanen',
+        url: 'https://testurl.com/',
+        likes: 5,
+      }
+
+      await api.post('/api/blogs').send(newBlog).expect(400)
+    })
+
+    test('posting a blog without url causes response 400', async () => {
+      const newBlog = {
+        title: 'Testing Blog API',
+        author: 'Mark Markkanen',
+        likes: 5,
+      }
+
+      await api.post('/api/blogs').send(newBlog).expect(400)
     })
   })
 })
