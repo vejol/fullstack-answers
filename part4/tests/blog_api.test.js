@@ -64,7 +64,7 @@ describe('when there are initially some blogs saved', () => {
         (blog) => blog.title === 'Testing Blog API'
       )
 
-      assert(addedBlog.likes === 0)
+      assert.strictEqual(addedBlog.likes, 0)
     })
 
     test('posting a blog without title causes response 400', async () => {
@@ -104,17 +104,28 @@ describe('when there are initially some blogs saved', () => {
   })
 
   describe('when modificating a blog', () => {
-    test('likes can be updated', async () => {
+    test('all fields will be updated', async () => {
       const blogsAtStart = await helper.blogsInDb()
-      const blog = blogsAtStart[0]
+      const blogToUpdate = blogsAtStart[0]
 
-      blog.likes += 1
+      const editedBlog = {
+        title: 'Updated Title',
+        author: 'Updated Author',
+        url: 'Updated url',
+        likes: blogToUpdate.likes + 1,
+      }
 
-      await api.put(`/api/blogs/${blog.id}`).send(blog).expect(200)
+      await api
+        .put(`/api/blogs/${blogToUpdate.id}`)
+        .send(editedBlog)
+        .expect(200)
 
-      const updatedBlog = await Blog.findById(blog.id)
+      const updatedBlog = await Blog.findById(blogToUpdate.id)
 
-      assert.strictEqual(updatedBlog.likes, blog.likes)
+      assert.strictEqual(updatedBlog.title, editedBlog.title)
+      assert.strictEqual(updatedBlog.author, editedBlog.author)
+      assert.strictEqual(updatedBlog.url, editedBlog.url)
+      assert.strictEqual(updatedBlog.likes, editedBlog.likes)
     })
   })
 })
