@@ -64,8 +64,6 @@ describe('when there are initially some blogs saved', () => {
         (blog) => blog.title === 'Testing Blog API'
       )
 
-      console.log('added blog', addedBlog)
-
       assert(addedBlog.likes === 0)
     })
 
@@ -87,6 +85,21 @@ describe('when there are initially some blogs saved', () => {
       }
 
       await api.post('/api/blogs').send(newBlog).expect(400)
+    })
+  })
+
+  describe('deletion of a blog', () => {
+    test('succeeds with status code 204 if id is valid', async () => {
+      blogsAtStart = await helper.blogsInDb()
+      const blogToDelete = blogsAtStart[0]
+
+      await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+
+      const blogsAtEnd = await helper.blogsInDb()
+      const titles = blogsAtEnd.map((b) => b.title)
+
+      assert(!titles.includes(blogToDelete.title))
+      assert.strictEqual(blogsAtEnd.length, blogsAtStart.length - 1)
     })
   })
 })
