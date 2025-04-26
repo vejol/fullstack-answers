@@ -23,28 +23,51 @@ describe('when there are initially some blogs saved', () => {
     const blogs = await helper.blogsInDb()
     blogs.forEach((blog) => assert.ok(blog.id, 'Blog is missing id attribute'))
   })
-})
 
-describe('when adding a new blog', () => {
-  test('blog count increases by one and added blog can be found', async () => {
-    const newBlog = {
-      title: 'Testing Blog API',
-      author: 'Vesa Jolkkonen',
-      url: 'https://testurl.com/',
-      likes: 5,
-    }
+  describe('when adding a new blog', () => {
+    test('blog count increases by one and added blog can be found', async () => {
+      const newBlog = {
+        title: 'Testing Blog API',
+        author: 'Vesa Jolkkonen',
+        url: 'https://testurl.com/',
+        likes: 5,
+      }
 
-    await api
-      .post('/api/blogs')
-      .send(newBlog)
-      .expect(201)
-      .expect('Content-Type', /application\/json/)
+      await api
+        .post('/api/blogs')
+        .send(newBlog)
+        .expect(201)
+        .expect('Content-Type', /application\/json/)
 
-    const blogsAtEnd = await helper.blogsInDb()
-    assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
+      const blogsAtEnd = await helper.blogsInDb()
+      assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
 
-    const titles = blogsAtEnd.map((blog) => blog.title)
-    assert(titles.includes('Testing Blog API'))
+      const titles = blogsAtEnd.map((blog) => blog.title)
+      assert(titles.includes('Testing Blog API'))
+    })
+
+    test('likes attribute get default value 0 if not passed with request', async () => {
+      const newBlog = {
+        title: 'Testing Blog API',
+        author: 'Vesa Jolkkonen',
+        url: 'https://testurl.com/',
+      }
+
+      await api
+        .post('/api/blogs')
+        .send(newBlog)
+        .expect(201)
+        .expect('Content-Type', /application\/json/)
+
+      const blogsAtEnd = await helper.blogsInDb()
+      const addedBlog = blogsAtEnd.find(
+        (blog) => blog.title === 'Testing Blog API'
+      )
+
+      console.log('added blog', addedBlog)
+
+      assert(addedBlog.likes === 0)
+    })
   })
 })
 
