@@ -1,26 +1,33 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
+const User = require('../models/user')
 
 blogsRouter.get('/', (request, response) => {
-  Blog.find({}).then((blogs) => {
-    response.json(blogs)
-  })
+  Blog.find({})
+    .populate('user', { username: 1, name: 1, id: 1 })
+    .then(blogs => {
+      response.json(blogs)
+    })
 })
 
-blogsRouter.post('/', (request, response) => {
+blogsRouter.post('/', async (request, response) => {
   const blog = new Blog(request.body)
 
-  if (!blog.likes) {
-    blog.likes = 0
-  }
+  const user = await User.findOne({})
+
+  blog.likes = blog.likes | 0
+  blog.user = user._id
 
   if (!blog.title || !blog.url) {
     return response.status(400).send({ error: 'title or url missing' })
   }
 
-  blog.save().then((savedBlog) => {
-    response.status(201).json(savedBlog)
-  })
+  user.blogs = user.blogs.concat(blog._id)
+  await user.save()
+
+  const savedBlog = blog.save()
+
+  response.status(201).json(savedBlog)
 })
 
 blogsRouter.delete('/:id', async (request, response) => {
