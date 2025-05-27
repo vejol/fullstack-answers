@@ -10,7 +10,7 @@ mongoose
   .then(() => {
     console.log('connected to MongoDB')
   })
-  .catch((error) => {
+  .catch(error => {
     console.log('error connecting to MongoDB:', error.message)
   })
 
@@ -19,18 +19,18 @@ const personSchema = new mongoose.Schema({
     type: String,
     minlength: 3,
     required: true,
-    unique: true,
+    unique: true
   },
   number: {
     type: String,
     minlength: 8,
     required: true,
     validate: {
-      validator: (v) => /^\d{2,3}-\d+$/.test(v),
+      validator: v => /^\d{2,3}-\d+$/.test(v),
       message: () =>
-        'The phone number must be at least 8 characters long and must contain a hyphen after the second or third digit (e.g., 040-6655678).',
-    },
-  },
+        'The phone number must be at least 8 characters long and must contain a hyphen after the second or third digit (e.g., 040-6655678).'
+    }
+  }
 })
 
 personSchema.set('toJSON', {
@@ -38,7 +38,7 @@ personSchema.set('toJSON', {
     returnedObject.id = returnedObject._id.toString()
     delete returnedObject._id
     delete returnedObject.__v
-  },
+  }
 })
 
 module.exports = mongoose.model('Person', personSchema)

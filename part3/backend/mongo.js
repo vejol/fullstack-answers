@@ -13,7 +13,7 @@ mongoose.connect(url)
 
 const personSchema = new mongoose.Schema({
   name: String,
-  number: String,
+  number: String
 })
 
 const Person = mongoose.model('Person', personSchema)
@@ -21,8 +21,8 @@ const Person = mongoose.model('Person', personSchema)
 if (process.argv.length === 3) {
   console.log('phonebook:')
 
-  Person.find({}).then((result) => {
-    result.forEach((person) => console.log(person.name, person.number))
+  Person.find({}).then(result => {
+    result.forEach(person => console.log(person.name, person.number))
     mongoose.connection.close()
   })
 }
