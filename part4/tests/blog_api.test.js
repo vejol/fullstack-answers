@@ -21,7 +21,7 @@ describe('when there are initially some blogs saved', () => {
 
   test('blogs has id attribute', async () => {
     const blogs = await helper.blogsInDb()
-    blogs.forEach((blog) => assert.ok(blog.id, 'Blog is missing id attribute'))
+    blogs.forEach(blog => assert.ok(blog.id, 'Blog is missing id attribute'))
   })
 
   describe('when adding a new blog', () => {
@@ -30,7 +30,7 @@ describe('when there are initially some blogs saved', () => {
         title: 'Testing Blog API',
         author: 'Mark Markkanen',
         url: 'https://testurl.com/',
-        likes: 5,
+        likes: 5
       }
 
       await api
@@ -42,7 +42,7 @@ describe('when there are initially some blogs saved', () => {
       const blogsAtEnd = await helper.blogsInDb()
       assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length + 1)
 
-      const titles = blogsAtEnd.map((blog) => blog.title)
+      const titles = blogsAtEnd.map(blog => blog.title)
       assert(titles.includes('Testing Blog API'))
     })
 
@@ -50,7 +50,7 @@ describe('when there are initially some blogs saved', () => {
       const newBlog = {
         title: 'Testing Blog API',
         author: 'Mark Markkanen',
-        url: 'https://testurl.com/',
+        url: 'https://testurl.com/'
       }
 
       await api
@@ -61,7 +61,7 @@ describe('when there are initially some blogs saved', () => {
 
       const blogsAtEnd = await helper.blogsInDb()
       const addedBlog = blogsAtEnd.find(
-        (blog) => blog.title === 'Testing Blog API'
+        blog => blog.title === 'Testing Blog API'
       )
 
       assert.strictEqual(addedBlog.likes, 0)
@@ -71,7 +71,7 @@ describe('when there are initially some blogs saved', () => {
       const newBlog = {
         author: 'Mark Markkanen',
         url: 'https://testurl.com/',
-        likes: 5,
+        likes: 5
       }
 
       await api.post('/api/blogs').send(newBlog).expect(400)
@@ -81,7 +81,7 @@ describe('when there are initially some blogs saved', () => {
       const newBlog = {
         title: 'Testing Blog API',
         author: 'Mark Markkanen',
-        likes: 5,
+        likes: 5
       }
 
       await api.post('/api/blogs').send(newBlog).expect(400)
@@ -96,7 +96,7 @@ describe('when there are initially some blogs saved', () => {
       await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
 
       const blogsAtEnd = await helper.blogsInDb()
-      const titles = blogsAtEnd.map((b) => b.title)
+      const titles = blogsAtEnd.map(b => b.title)
 
       assert(!titles.includes(blogToDelete.title))
       assert.strictEqual(blogsAtEnd.length, blogsAtStart.length - 1)
@@ -112,7 +112,7 @@ describe('when there are initially some blogs saved', () => {
         title: 'Updated Title',
         author: 'Updated Author',
         url: 'Updated url',
-        likes: blogToUpdate.likes + 1,
+        likes: blogToUpdate.likes + 1
       }
 
       await api
