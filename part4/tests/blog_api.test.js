@@ -92,6 +92,27 @@ describe('when there are initially some blogs saved', () => {
       assert.strictEqual(addedBlog.likes, 0)
     })
 
+    test('a valid blog is not added without a token', async () => {
+      const newBlog = {
+        title: 'Testing Blog API',
+        author: 'Mark Markkanen',
+        url: 'https://testurl.com/',
+        likes: 5
+      }
+
+      await api
+        .post('/api/blogs')
+        .send(newBlog)
+        .expect(401)
+        .expect('Content-Type', /application\/json/)
+
+      const blogsAtEnd = await helper.blogsInDb()
+      assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length)
+
+      const titles = blogsAtEnd.map(blog => blog.title)
+      assert(!titles.includes('Testing Blog API'))
+    })
+
     test('posting a blog without title causes response 400', async () => {
       const newBlog = {
         author: 'Mark Markkanen',

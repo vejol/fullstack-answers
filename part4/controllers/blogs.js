@@ -25,7 +25,7 @@ blogsRouter.post('/', async (request, response) => {
   user.blogs = user.blogs.concat(blog._id)
   await user.save()
 
-  const savedBlog = blog.save()
+  const savedBlog = await blog.save()
 
   response.status(201).json(savedBlog)
 })
