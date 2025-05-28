@@ -42,6 +42,8 @@ blogsRouter.delete('/:id', async (request, response) => {
     return response.status(403).json({ error: 'user not authorized' })
   }
 
+  user.blogs = user.blogs.filter(b => b.id.toString() !== blog.id.toString())
+
   await blog.deleteOne()
   response.status(204).end()
 })
