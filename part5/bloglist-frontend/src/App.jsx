@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Blog from './components/Blog'
 import blogService from './services/blogs'
 import loginService from './services/login'
+import Notification from './components/Notification'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -11,6 +12,7 @@ const App = () => {
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [url, setUrl] = useState('')
+  const [notification, setNotification] = useState({ message: null })
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -19,9 +21,19 @@ const App = () => {
   useEffect(() => {
     const userJSON = window.localStorage.getItem('loggedBlogappUser')
     const user = JSON.parse(userJSON)
-    blogService.setToken(user.token)
-    setUser(user)
+
+    if (user) {
+      blogService.setToken(user.token)
+      setUser(user)
+    }
   }, [])
+
+  const notifyWith = (message, isError = false) => {
+    setNotification({ message, isError })
+    setTimeout(() => {
+      setNotification({ message: null })
+    }, 5000)
+  }
 
   const handleCreateNew = async event => {
     event.preventDefault()
@@ -32,6 +44,9 @@ const App = () => {
       setAuthor('')
       setUrl('')
       setBlogs(blogs.concat(createdBlog))
+      notifyWith(
+        `a new blog ${createdBlog.title} by ${createdBlog.author} added`
+      )
     } catch (error) {
       console.log('Creating new blog failed:', error)
     }
@@ -49,6 +64,7 @@ const App = () => {
       setUsername('')
       setPassword('')
     } catch {
+      notifyWith('wrong username or password', true)
       console.log('wrong credentials')
     }
   }
@@ -62,6 +78,7 @@ const App = () => {
     return (
       <div>
         <h2>Log in to application</h2>
+        <Notification notification={notification} />
         <form onSubmit={handleLogin}>
           <div>
             <label htmlFor="username">username</label>
@@ -90,6 +107,7 @@ const App = () => {
   return (
     <div>
       <h2>blogs</h2>
+      <Notification notification={notification} />
       <p>
         {user.name} logged in<button onClick={handleLogout}>logout</button>
       </p>
