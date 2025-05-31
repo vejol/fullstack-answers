@@ -8,6 +8,9 @@ const App = () => {
   const [username, setUsername] = useState([])
   const [password, setPassword] = useState([])
   const [user, setUser] = useState(null)
+  const [title, setTitle] = useState('')
+  const [author, setAuthor] = useState('')
+  const [url, setUrl] = useState('')
 
   useEffect(() => {
     blogService.getAll().then(blogs => setBlogs(blogs))
@@ -15,8 +18,24 @@ const App = () => {
 
   useEffect(() => {
     const userJSON = window.localStorage.getItem('loggedBlogappUser')
-    setUser(JSON.parse(userJSON))
+    const user = JSON.parse(userJSON)
+    blogService.setToken(user.token)
+    setUser(user)
   }, [])
+
+  const handleCreateNew = async event => {
+    event.preventDefault()
+
+    try {
+      const createdBlog = await blogService.create({ title, author, url })
+      setTitle('')
+      setAuthor('')
+      setUrl('')
+      setBlogs(blogs.concat(createdBlog))
+    } catch (error) {
+      console.log('Creating new blog failed:', error)
+    }
+  }
 
   const handleLogin = async event => {
     event.preventDefault()
@@ -25,6 +44,7 @@ const App = () => {
       const user = await loginService.login({ username, password })
 
       window.localStorage.setItem('loggedBlogappUser', JSON.stringify(user))
+      blogService.setToken(user.token)
       setUser(user)
       setUsername('')
       setPassword('')
@@ -47,8 +67,8 @@ const App = () => {
             <label htmlFor="username">username</label>
             <input
               type="text"
-              value={username}
               id="username"
+              value={username}
               onChange={({ target }) => setUsername(target.value)}
             />
           </div>
@@ -56,8 +76,8 @@ const App = () => {
             <label htmlFor="password">password</label>
             <input
               type="password"
-              value={password}
               id="password"
+              value={password}
               onChange={({ target }) => setPassword(target.value)}
             />
           </div>
@@ -73,6 +93,38 @@ const App = () => {
       <p>
         {user.name} logged in<button onClick={handleLogout}>logout</button>
       </p>
+
+      <h2>create new</h2>
+      <form onSubmit={handleCreateNew}>
+        <div>
+          <label htmlFor="title">title:</label>
+          <input
+            type="text"
+            id="title"
+            value={title}
+            onChange={({ target }) => setTitle(target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="author">author:</label>
+          <input
+            type="text"
+            id="author"
+            value={author}
+            onChange={({ target }) => setAuthor(target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="url">url:</label>
+          <input
+            type="text"
+            id="url"
+            value={url}
+            onChange={({ target }) => setUrl(target.value)}
+          />
+        </div>
+        <button type="submit">create</button>
+      </form>
 
       {blogs.map(blog => (
         <Blog key={blog.id} blog={blog} />
