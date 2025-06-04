@@ -81,22 +81,23 @@ const App = () => {
         <Notification notification={notification} />
         <form onSubmit={handleLogin}>
           <div>
-            <label htmlFor="username">username</label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={({ target }) => setUsername(target.value)}
-            />
+            <label>
+              username
+              <input
+                value={username}
+                onChange={({ target }) => setUsername(target.value)}
+              />
+            </label>
           </div>
           <div>
-            <label htmlFor="password">password</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={({ target }) => setPassword(target.value)}
-            />
+            <label>
+              password
+              <input
+                type="password"
+                value={password}
+                onChange={({ target }) => setPassword(target.value)}
+              />
+            </label>
           </div>
           <button type="submit">login</button>
         </form>
@@ -115,31 +116,31 @@ const App = () => {
       <h2>create new</h2>
       <form onSubmit={handleCreateNew}>
         <div>
-          <label htmlFor="title">title:</label>
-          <input
-            type="text"
-            id="title"
-            value={title}
-            onChange={({ target }) => setTitle(target.value)}
-          />
+          <label>
+            title:
+            <input
+              value={title}
+              onChange={({ target }) => setTitle(target.value)}
+            />
+          </label>
         </div>
         <div>
-          <label htmlFor="author">author:</label>
-          <input
-            type="text"
-            id="author"
-            value={author}
-            onChange={({ target }) => setAuthor(target.value)}
-          />
+          <label>
+            author:
+            <input
+              value={author}
+              onChange={({ target }) => setAuthor(target.value)}
+            />
+          </label>
         </div>
         <div>
-          <label htmlFor="url">url:</label>
-          <input
-            type="text"
-            id="url"
-            value={url}
-            onChange={({ target }) => setUrl(target.value)}
-          />
+          <label>
+            url:
+            <input
+              value={url}
+              onChange={({ target }) => setUrl(target.value)}
+            />
+          </label>
         </div>
         <button type="submit">create</button>
       </form>
