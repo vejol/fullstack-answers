@@ -25,8 +25,13 @@ blogsRouter.post('/', userExtractor, async (request, response) => {
   await user.save()
 
   const savedBlog = await blog.save()
+  const populatedBlog = await savedBlog.populate('user', {
+    username: 1,
+    name: 1,
+    id: 1
+  })
 
-  response.status(201).json(savedBlog)
+  response.status(201).json(populatedBlog)
 })
 
 blogsRouter.delete('/:id', userExtractor, async (request, response) => {
@@ -62,8 +67,13 @@ blogsRouter.put('/:id', async (request, response) => {
   blog.likes = likes
 
   const updatedBlog = await blog.save()
+  const populatedBlog = await updatedBlog.populate('user', {
+    username: 1,
+    name: 1,
+    id: 1
+  })
 
-  response.json(updatedBlog)
+  response.json(populatedBlog)
 })
 
 module.exports = blogsRouter

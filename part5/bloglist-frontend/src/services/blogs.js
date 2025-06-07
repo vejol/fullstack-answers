@@ -14,9 +14,15 @@ const getAll = () => {
   return request.then(response => response.data)
 }
 
-const create = async newObject => {
+const create = newObject => {
   const request = axios.post(baseUrl, newObject, getConfig())
   return request.then(response => response.data)
 }
 
-export default { create, getAll, setToken }
+const update = newObject => {
+  return axios
+    .put(`${baseUrl}/${newObject.id}`, newObject, getConfig())
+    .then(response => response.data)
+}
+
+export default { create, getAll, setToken, update }
