@@ -25,4 +25,10 @@ const update = newObject => {
     .then(response => response.data)
 }
 
-export default { create, getAll, setToken, update }
+const remove = id => {
+  return axios
+    .delete(`${baseUrl}/${id}`, getConfig())
+    .then(response => response.data)
+}
+
+export default { create, getAll, setToken, update, remove }

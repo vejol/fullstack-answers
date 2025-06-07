@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const Blog = ({ blog, addLike }) => {
+const Blog = ({ blog, addLike, currentUser, removeBlog }) => {
   const [expanded, setExpanded] = useState(false)
 
   const blogStyle = {
@@ -9,6 +9,14 @@ const Blog = ({ blog, addLike }) => {
     border: 'solid',
     borderWidth: 1,
     marginBottom: 5
+  }
+
+  const canBeRemoved = () => currentUser.username === blog.user.username
+
+  const handleRemove = () => {
+    if (window.confirm(`Remove blog ${blog.title} by ${blog.author}?`)) {
+      removeBlog(blog)
+    }
   }
 
   return (
@@ -24,7 +32,8 @@ const Blog = ({ blog, addLike }) => {
             likes {blog.likes}
             <button onClick={() => addLike(blog)}>like</button>
           </div>
-          {blog.user.name}
+          <div>{blog.user.name}</div>
+          {canBeRemoved() && <button onClick={handleRemove}>remove</button>}
         </div>
       )}
     </div>
