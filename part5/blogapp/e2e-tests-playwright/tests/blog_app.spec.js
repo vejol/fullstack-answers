@@ -1,5 +1,24 @@
 const { test, expect, beforeEach, describe } = require('@playwright/test')
-const { loginWith } = require('./helper')
+const { createBlog, loginWith } = require('./helper')
+const blog = require('../../backend/models/blog')
+
+const blog1 = {
+  title: 'React patterns',
+  author: 'Michael Chan',
+  url: 'https://reactpatterns.com/'
+}
+
+const blog2 = {
+  title: 'Go To Statement Considered Harmful',
+  author: 'Edsger W. Dijkstra',
+  url: 'http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html'
+}
+
+const blog3 = {
+  title: 'Canonical string reduction',
+  author: 'Edsger W. Dijkstra',
+  url: 'http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html'
+}
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
@@ -46,13 +65,54 @@ describe('Blog app', () => {
     })
 
     test('a new blog can be created', async ({ page }) => {
-      await page.getByRole('button', { name: 'create new blog' }).click()
-      await page.getByLabel('title').fill('React patterns')
-      await page.getByLabel('author').fill('Michael Chan')
-      await page.getByLabel('url').fill('https://reactpatterns.com/')
-      await page.getByRole('button', { name: 'create' }).click()
+      await createBlog(page, blog1)
+      await expect(
+        page.getByText(`${blog1.title} ${blog1.author}`)
+      ).toBeVisible()
+    })
 
-      await expect(page.getByText('React patterns Michael Chan')).toBeVisible()
+    describe('and multiple blogs has been added', () => {
+      beforeEach(async ({ page }) => {
+        await createBlog(page, blog1)
+        await createBlog(page, blog2)
+        await createBlog(page, blog3)
+      })
+
+      test('a blog can be liked', async ({ page }) => {
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'like' })
+          .click()
+
+        await expect(
+          page.getByText(`${blog1.title} ${blog1.author}`).getByText('likes 1')
+        ).toBeVisible()
+      })
+
+      test.only('a blog can be deleted by its creator', async ({ page }) => {
+        page.on('dialog', async dialog => {
+          await dialog.accept()
+        })
+
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'remove' })
+          .click()
+
+        await expect(
+          page.getByText(`${blog1.title} ${blog1.author}`)
+        ).not.toBeVisible()
+      })
     })
   })
 })
