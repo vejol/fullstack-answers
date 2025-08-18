@@ -1,4 +1,5 @@
 const { test, expect, beforeEach, describe } = require('@playwright/test')
+const { loginWith } = require('./helper')
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
@@ -17,5 +18,25 @@ describe('Blog app', () => {
   test('Login form is shown', async ({ page }) => {
     const locator = page.getByText('Log in to application')
     await expect(locator).toBeVisible()
+  })
+
+  describe('Login', () => {
+    test('succeeds with correct credentials', async ({ page }) => {
+      await loginWith(page, 'mluukkai', 'salainen')
+
+      await expect(page.getByText('Matti Luukkainen logged in')).toBeVisible()
+    })
+
+    test('fails with wrong credentials', async ({ page }) => {
+      await loginWith(page, 'mluukkai', 'wrong')
+
+      const errorDiv = page.getByText('wrong username or password')
+      await expect(errorDiv).toBeVisible()
+      await expect(errorDiv).toHaveCSS('color', 'rgb(255, 0, 0)')
+
+      await expect(
+        page.getByText('Matti Luukkainen logged in')
+      ).not.toBeVisible()
+    })
   })
 })
