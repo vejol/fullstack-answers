@@ -39,4 +39,20 @@ describe('Blog app', () => {
       ).not.toBeVisible()
     })
   })
+
+  describe('When logged in', () => {
+    beforeEach(async ({ page }) => {
+      await loginWith(page, 'mluukkai', 'salainen')
+    })
+
+    test('a new blog can be created', async ({ page }) => {
+      await page.getByRole('button', { name: 'create new blog' }).click()
+      await page.getByLabel('title').fill('React patterns')
+      await page.getByLabel('author').fill('Michael Chan')
+      await page.getByLabel('url').fill('https://reactpatterns.com/')
+      await page.getByRole('button', { name: 'create' }).click()
+
+      await expect(page.getByText('React patterns Michael Chan')).toBeVisible()
+    })
+  })
 })
