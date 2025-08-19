@@ -13,4 +13,14 @@ const createBlog = async (page, blog) => {
   await page.getByText(`${blog.title} ${blog.author}`).waitFor()
 }
 
-export { createBlog, loginWith }
+const likeTimes = async (page, button, n) => {
+  for (let i = 0; i < n; i++) {
+    await button.click()
+    await button
+      .locator('..')
+      .getByText(`likes ${i + 1}`)
+      .waitFor()
+  }
+}
+
+export { createBlog, likeTimes, loginWith }

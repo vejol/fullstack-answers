@@ -1,6 +1,5 @@
 const { test, expect, beforeEach, describe } = require('@playwright/test')
-const { createBlog, loginWith } = require('./helper')
-const blog = require('../../backend/models/blog')
+const { createBlog, likeTimes, loginWith } = require('./helper')
 
 const blog1 = {
   title: 'React patterns',
@@ -138,6 +137,40 @@ describe('Blog app', () => {
         await expect(
           page.getByRole('button', { name: 'remove' })
         ).not.toBeVisible()
+      })
+
+      test('blogs are ordered by the number of likes', async ({ page }) => {
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        await page
+          .getByText(`${blog2.title} ${blog2.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        await page
+          .getByText(`${blog3.title} ${blog3.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        const button2 = page
+          .getByText(`${blog2.title} ${blog2.author}`)
+          .getByRole('button', { name: 'like' })
+
+        const button3 = page
+          .getByText(`${blog3.title} ${blog3.author}`)
+          .getByRole('button', { name: 'like' })
+
+        await likeTimes(page, button2, 2)
+        await likeTimes(page, button3, 3)
+
+        const blogDivs = await page.locator('div.blog').all()
+
+        await expect(blogDivs[0]).toContainText(blog3.title)
+        await expect(blogDivs[1]).toContainText(blog2.title)
+        await expect(blogDivs[2]).toContainText(blog1.title)
       })
     })
   })
