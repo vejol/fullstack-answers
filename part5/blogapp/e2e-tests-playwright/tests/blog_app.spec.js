@@ -22,8 +22,8 @@ const blog3 = {
 
 describe('Blog app', () => {
   beforeEach(async ({ page, request }) => {
-    await request.post('http://localhost:3003/api/testing/reset')
-    await request.post('http://localhost:3003/api/users', {
+    await request.post('/api/testing/reset')
+    await request.post('/api/users', {
       data: {
         name: 'Matti Luukkainen',
         username: 'mluukkai',
@@ -31,7 +31,7 @@ describe('Blog app', () => {
       }
     })
 
-    await page.goto('http://localhost:5173')
+    await page.goto('/')
   })
 
   test('Login form is shown', async ({ page }) => {
@@ -94,7 +94,7 @@ describe('Blog app', () => {
         ).toBeVisible()
       })
 
-      test.only('a blog can be deleted by its creator', async ({ page }) => {
+      test('a blog can be deleted by its creator', async ({ page }) => {
         page.on('dialog', async dialog => {
           await dialog.accept()
         })
@@ -111,6 +111,32 @@ describe('Blog app', () => {
 
         await expect(
           page.getByText(`${blog1.title} ${blog1.author}`)
+        ).not.toBeVisible()
+      })
+
+      test('the remove button is visible only to the creator', async ({
+        page,
+        request
+      }) => {
+        await request.post('/api/users', {
+          data: {
+            name: 'Matti Meikäläinen',
+            username: 'mmeikala',
+            password: 'topsecret'
+          }
+        })
+
+        await page.getByRole('button', { name: 'logout' }).click()
+
+        await loginWith(page, 'mmeikala', 'topsecret')
+
+        await page
+          .getByText(`${blog1.title} ${blog1.author}`)
+          .getByRole('button', { name: 'show' })
+          .click()
+
+        await expect(
+          page.getByRole('button', { name: 'remove' })
         ).not.toBeVisible()
       })
     })
