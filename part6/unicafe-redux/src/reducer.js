@@ -15,9 +15,9 @@ const counterReducer = (state = initialState, action) => {
       return state
     case 'ZERO':
       return state
-    default: return state
+    default:
+      return state
   }
-  
 }
 
 export default counterReducer
