@@ -1,8 +1,8 @@
 import ReactDOM from 'react-dom/client'
 import { createStore } from 'redux'
-import reducer from './reducer'
+import counterReducer from './reducers/counterReducer'
 
-const store = createStore(reducer)
+const store = createStore(counterReducer)
 
 const App = () => (
   <div>
