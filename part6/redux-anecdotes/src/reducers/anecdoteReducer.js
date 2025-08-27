@@ -20,10 +20,24 @@ const asObject = anecdote => {
 const initialState = anecdotesAtStart.map(asObject)
 
 const reducer = (state = initialState, action) => {
-  console.log('state now: ', state)
-  console.log('action', action)
+  switch (action.type) {
+    case 'ADD':
+      return state.concat(asObject(action.payload.content))
+    case 'VOTE': {
+      const id = action.payload.id
+      const anecdote = state.find(a => a.id === id)
+      const modifiedAnecdote = { ...anecdote, votes: anecdote.votes + 1 }
 
-  return state
+      console.log('state now: ', state)
+      console.log('action', action)
+
+      return state
+        .map(a => (a.id !== id ? a : modifiedAnecdote))
+        .sort((a, b) => b.votes - a.votes)
+    }
+    default:
+      return state
+  }
 }
 
 export default reducer
