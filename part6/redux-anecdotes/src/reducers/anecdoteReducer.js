@@ -17,6 +17,13 @@ const asObject = anecdote => {
   }
 }
 
+export const createAnecdote = content => ({
+  type: 'ADD',
+  payload: { content }
+})
+
+export const voteAnecdote = id => ({ type: 'VOTE', payload: { id } })
+
 const initialState = anecdotesAtStart.map(asObject)
 
 const reducer = (state = initialState, action) => {
