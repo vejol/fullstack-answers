@@ -1,3 +1,5 @@
+import { createSlice } from '@reduxjs/toolkit'
+
 const anecdotesAtStart = [
   'If it hurts, do it more often',
   'Adding manpower to a late software project makes it later!',
@@ -17,21 +19,15 @@ const asObject = anecdote => {
   }
 }
 
-export const createAnecdote = content => ({
-  type: 'ADD',
-  payload: { content }
-})
-
-export const voteAnecdote = id => ({ type: 'VOTE', payload: { id } })
-
-const initialState = anecdotesAtStart.map(asObject)
-
-const reducer = (state = initialState, action) => {
-  switch (action.type) {
-    case 'ADD':
-      return state.concat(asObject(action.payload.content))
-    case 'VOTE': {
-      const id = action.payload.id
+const anecdoteSlice = createSlice({
+  name: 'anecdotes',
+  initialState: anecdotesAtStart.map(asObject),
+  reducers: {
+    createAnecdote(state, action) {
+      return state.concat(asObject(action.payload))
+    },
+    voteAnecdote(state, action) {
+      const id = action.payload
       const anecdote = state.find(a => a.id === id)
       const modifiedAnecdote = { ...anecdote, votes: anecdote.votes + 1 }
 
@@ -42,9 +38,8 @@ const reducer = (state = initialState, action) => {
         .map(a => (a.id !== id ? a : modifiedAnecdote))
         .sort((a, b) => b.votes - a.votes)
     }
-    default:
-      return state
   }
-}
+})
 
-export default reducer
+export const { createAnecdote, voteAnecdote } = anecdoteSlice.actions
+export default anecdoteSlice.reducer
