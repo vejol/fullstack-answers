@@ -1,7 +1,13 @@
 import { useSelector, useDispatch } from 'react-redux'
 import { voteAnecdote } from '../reducers/anecdoteReducer'
+import {
+  removeNotification,
+  setNotification
+} from '../reducers/notificationReducer'
 
 const AnecdoteList = () => {
+  const dispatch = useDispatch()
+
   const anecdotes = useSelector(state => {
     if (state.filter === '') {
       return state.anecdotes
@@ -12,12 +18,15 @@ const AnecdoteList = () => {
     )
   })
 
-  const dispatch = useDispatch()
-
   const vote = id => {
-    console.log('vote', id)
+    const content = anecdotes.find(a => a.id === id).content
     dispatch(voteAnecdote(id))
+    dispatch(setNotification(`You voted '${content}'`))
+    setTimeout(() => {
+      dispatch(removeNotification())
+    }, 5000)
   }
+
   return (
     <>
       {anecdotes.map(anecdote => (
