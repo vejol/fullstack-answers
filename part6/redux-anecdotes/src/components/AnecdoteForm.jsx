@@ -2,17 +2,20 @@ import { useDispatch } from 'react-redux'
 import { createAnecdote } from '../reducers/anecdoteReducer'
 import {
   removeNotification,
-  setNotification
+  setNotification,
 } from '../reducers/notificationReducer'
+import anecdoteService from '../services/anecdotes'
 
 const AnecdoteForm = () => {
   const dispatch = useDispatch()
 
-  const addNew = event => {
+  const addNew = async (event) => {
     event.preventDefault()
     const content = event.target.content.value
     event.target.content.value = ''
-    dispatch(createAnecdote(content))
+
+    const newAnecdote = await anecdoteService.addNew(content)
+    dispatch(createAnecdote(newAnecdote))
     dispatch(setNotification(`You created a new anecdote '${content}'`))
     setTimeout(() => {
       dispatch(removeNotification())
