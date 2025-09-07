@@ -30,6 +30,13 @@ export const initializeAnecdotes = () => {
   }
 }
 
+export const appendAnecdote = (content) => {
+  return async (dispatch) => {
+    const anecdote = await anecdoteService.addNew(content)
+    dispatch(anecdoteSlice.actions.createAnecdote(anecdote))
+  }
+}
+
 export const { createAnecdote, voteAnecdote } = anecdoteSlice.actions
 
 export default anecdoteSlice.reducer
