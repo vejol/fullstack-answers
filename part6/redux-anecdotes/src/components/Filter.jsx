@@ -4,11 +4,11 @@ import { setFilter } from '../reducers/filterReducer'
 const Filter = () => {
   const dispatch = useDispatch()
 
-  const handleChange = event => {
+  const handleChange = (event) => {
     dispatch(setFilter(event.target.value))
   }
   const style = {
-    marginBottom: 10
+    marginBottom: 10,
   }
 
   return (

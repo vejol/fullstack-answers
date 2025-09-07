@@ -5,7 +5,7 @@ const anecdoteSlice = createSlice({
   name: 'anecdotes',
   initialState: [],
   reducers: {
-    createAnecdote(state, action) {
+    addAnecdote(state, action) {
       return state.concat(action.payload)
     },
     replaceAnecdote(state, action) {
@@ -20,17 +20,19 @@ const anecdoteSlice = createSlice({
   },
 })
 
+const { addAnecdote, replaceAnecdote, setAnecdotes } = anecdoteSlice.actions
+
 export const initializeAnecdotes = () => {
   return async (dispatch) => {
     const anecdotes = await anecdoteService.getAll()
-    dispatch(anecdoteSlice.actions.setAnecdotes(anecdotes))
+    dispatch(setAnecdotes(anecdotes))
   }
 }
 
-export const appendAnecdote = (content) => {
+export const createAnecdote = (content) => {
   return async (dispatch) => {
     const anecdote = await anecdoteService.addNew(content)
-    dispatch(anecdoteSlice.actions.createAnecdote(anecdote))
+    dispatch(addAnecdote(anecdote))
   }
 }
 
@@ -40,10 +42,8 @@ export const voteAnecdote = (anecdote) => {
       ...anecdote,
       votes: anecdote.votes + 1,
     })
-    dispatch(anecdoteSlice.actions.replaceAnecdote(updatedAnecdote))
+    dispatch(replaceAnecdote(updatedAnecdote))
   }
 }
-
-export const { createAnecdote } = anecdoteSlice.actions
 
 export default anecdoteSlice.reducer

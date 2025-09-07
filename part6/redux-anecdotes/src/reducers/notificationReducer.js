@@ -13,12 +13,14 @@ const notificationSlice = createSlice({
   },
 })
 
-export const setNotification = (message, duration) => {
+const { set, clear } = notificationSlice.actions
+
+export const setNotification = (message, seconds) => {
   return async (dispatch) => {
-    dispatch(notificationSlice.actions.set(message))
+    dispatch(set(message))
     setTimeout(() => {
-      dispatch(notificationSlice.actions.clear())
-    }, 1000 * duration)
+      dispatch(clear())
+    }, 1000 * seconds)
   }
 }
 

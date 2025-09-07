@@ -5,17 +5,17 @@ import { setNotification } from '../reducers/notificationReducer'
 const AnecdoteList = () => {
   const dispatch = useDispatch()
 
-  const anecdotes = useSelector((state) => {
-    if (state.filter === '') {
-      return state.anecdotes
+  const anecdotes = useSelector(({ filter, anecdotes }) => {
+    if (filter === '') {
+      return anecdotes
     }
 
-    return state.anecdotes.filter((anecdote) =>
-      anecdote.content.toLowerCase().includes(state.filter.toLowerCase()),
+    return anecdotes.filter((anecdote) =>
+      anecdote.content.toLowerCase().includes(filter.toLowerCase()),
     )
   })
 
-  const vote = (anecdote) => {
+  const onVote = (anecdote) => {
     dispatch(voteAnecdote(anecdote))
     dispatch(setNotification(`You voted '${anecdote.content}'`, 5))
   }
@@ -27,7 +27,7 @@ const AnecdoteList = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => vote(anecdote)}>vote</button>
+            <button onClick={() => onVote(anecdote)}>vote</button>
           </div>
         </div>
       ))}
