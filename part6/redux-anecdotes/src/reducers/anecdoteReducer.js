@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
+import anecdoteService from '../services/anecdotes'
 
 const anecdoteSlice = createSlice({
   name: 'anecdotes',
@@ -12,9 +13,6 @@ const anecdoteSlice = createSlice({
       const anecdote = state.find((a) => a.id === id)
       const modifiedAnecdote = { ...anecdote, votes: anecdote.votes + 1 }
 
-      console.log('state now: ', state)
-      console.log('action', action)
-
       return state
         .map((a) => (a.id !== id ? a : modifiedAnecdote))
         .sort((a, b) => b.votes - a.votes)
@@ -25,6 +23,13 @@ const anecdoteSlice = createSlice({
   },
 })
 
-export const { createAnecdote, voteAnecdote, setAnecdotes } =
-  anecdoteSlice.actions
+export const initializeAnecdotes = () => {
+  return async (dispatch) => {
+    const anecdotes = await anecdoteService.getAll()
+    dispatch(anecdoteSlice.actions.setAnecdotes(anecdotes))
+  }
+}
+
+export const { createAnecdote, voteAnecdote } = anecdoteSlice.actions
+
 export default anecdoteSlice.reducer
