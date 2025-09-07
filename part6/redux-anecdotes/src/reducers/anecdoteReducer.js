@@ -8,13 +8,10 @@ const anecdoteSlice = createSlice({
     createAnecdote(state, action) {
       return state.concat(action.payload)
     },
-    voteAnecdote(state, action) {
-      const id = action.payload
-      const anecdote = state.find((a) => a.id === id)
-      const modifiedAnecdote = { ...anecdote, votes: anecdote.votes + 1 }
-
+    replaceAnecdote(state, action) {
+      const modifiedAnecdote = action.payload
       return state
-        .map((a) => (a.id !== id ? a : modifiedAnecdote))
+        .map((a) => (a.id !== modifiedAnecdote.id ? a : modifiedAnecdote))
         .sort((a, b) => b.votes - a.votes)
     },
     setAnecdotes(state, action) {
@@ -37,6 +34,16 @@ export const appendAnecdote = (content) => {
   }
 }
 
-export const { createAnecdote, voteAnecdote } = anecdoteSlice.actions
+export const voteAnecdote = (anecdote) => {
+  return async (dispatch) => {
+    const updatedAnecdote = await anecdoteService.update({
+      ...anecdote,
+      votes: anecdote.votes + 1,
+    })
+    dispatch(anecdoteSlice.actions.replaceAnecdote(updatedAnecdote))
+  }
+}
+
+export const { createAnecdote } = anecdoteSlice.actions
 
 export default anecdoteSlice.reducer
