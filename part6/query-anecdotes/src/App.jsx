@@ -1,10 +1,13 @@
+import { useContext } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
+import NotificationContext from './NotificationContext'
 import { getAnecdotes, updateAnecdote } from './requests'
 
 const App = () => {
+  const { setNotification } = useContext(NotificationContext)
   const queryClient = useQueryClient()
 
   const updateAnecdoteMutation = useMutation({
@@ -15,6 +18,7 @@ const App = () => {
   })
   const handleVote = (anecdote) => {
     updateAnecdoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 })
+    setNotification(`Anecdote '${anecdote.content}' voted`)
   }
 
   const result = useQuery({
