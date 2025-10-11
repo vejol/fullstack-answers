@@ -1,6 +1,6 @@
 import { createContext, useReducer } from 'react'
 
-const notificationReducer = (state, action) => {
+const reducer = (state, action) => {
   switch (action.type) {
     case 'SET':
       return action.payload
@@ -14,7 +14,7 @@ const notificationReducer = (state, action) => {
 const NotificationContext = createContext()
 
 export const NotificationContextProvider = (props) => {
-  const [notification, dispatch] = useReducer(notificationReducer, null)
+  const [notification, dispatch] = useReducer(reducer, null)
 
   const setNotification = (message) => {
     dispatch({ type: 'SET', payload: message })

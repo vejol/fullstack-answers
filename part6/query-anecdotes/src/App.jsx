@@ -12,13 +12,14 @@ const App = () => {
 
   const updateAnecdoteMutation = useMutation({
     mutationFn: updateAnecdote,
-    onSuccess: () => {
+    onSuccess: ({ content }) => {
       queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
+      setNotification(`Anecdote '${content}' voted`)
     },
   })
+
   const handleVote = (anecdote) => {
     updateAnecdoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 })
-    setNotification(`Anecdote '${anecdote.content}' voted`)
   }
 
   const result = useQuery({

@@ -10,8 +10,9 @@ const AnecdoteForm = () => {
 
   const newAnecdoteMutation = useMutation({
     mutationFn: createAnecdote,
-    onSuccess: () => {
+    onSuccess: ({ content }) => {
       queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
+      setNotification(`Anecdote '${content}' added`)
     },
     onError: () =>
       setNotification('too short anecdote, must have length 5 or more'),
@@ -22,7 +23,6 @@ const AnecdoteForm = () => {
     const content = event.target.anecdote.value
     event.target.anecdote.value = ''
     newAnecdoteMutation.mutate({ content, votes: 0 })
-    setNotification(`Anecdote '${content}' added`)
   }
 
   return (
