@@ -1,5 +1,6 @@
 const { ApolloServer } = require('@apollo/server')
 const { startStandaloneServer } = require('@apollo/server/standalone')
+const { v1: uuid } = require('uuid')
 
 let authors = [
   {
@@ -115,6 +116,15 @@ const typeDefs = /* GraphQL */ `
     authorCount: Int!
     bookCount: Int!
   }
+
+  type Mutation {
+    addBook(
+      title: String!
+      author: String!
+      published: Int!
+      genres: [String!]!
+    ): Book
+  }
 `
 
 const resolvers = {
@@ -130,6 +140,16 @@ const resolvers = {
   },
   Author: {
     bookCount: ({ name }) => books.filter((b) => b.author === name).length,
+  },
+  Mutation: {
+    addBook: (root, args) => {
+      if (!authors.includes(args.author)) {
+        authors.push({ name: args.author, id: uuid() })
+      }
+      const book = { ...args, id: uuid() }
+      books.push(book)
+      return book
+    },
   },
 }
 
