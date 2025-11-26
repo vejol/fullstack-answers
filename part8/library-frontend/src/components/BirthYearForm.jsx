@@ -2,8 +2,7 @@ import { useMutation } from '@apollo/client/react'
 import { useState } from 'react'
 import { ALL_AUTHORS, EDIT_AUTHOR } from '../queries'
 
-const BirthYearForm = () => {
-  const [name, setName] = useState('')
+const BirthYearForm = ({ authors }) => {
   const [born, setBorn] = useState('')
   const [editAuthor] = useMutation(EDIT_AUTHOR, {
     refetchQueries: [{ query: ALL_AUTHORS }],
@@ -11,8 +10,9 @@ const BirthYearForm = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    editAuthor({ variables: { name, setBornTo: parseInt(born) } })
-    setName('')
+    editAuthor({
+      variables: { name: event.target.name.value, setBornTo: parseInt(born) },
+    })
     setBorn('')
   }
 
@@ -23,19 +23,17 @@ const BirthYearForm = () => {
         <div>
           <label>
             name
-            <input
-              value={name}
-              onChange={({ target }) => setName(target.value)}
-            />
+            <select name="name">
+              {authors.map((author) => (
+                <option key={author.id}>{author.name}</option>
+              ))}
+            </select>
           </label>
         </div>
         <div>
           <label>
             born
-            <input
-              value={born}
-              onChange={({ target }) => setBorn(target.value)}
-            />
+            <input value={born} onChange={(e) => setBorn(e.target.value)} />
           </label>
         </div>
         <button type="submit">update author</button>
