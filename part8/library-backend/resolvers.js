@@ -1,3 +1,4 @@
+const { GraphQLError } = require('graphql')
 const Author = require('./models/author')
 const Book = require('./models/book')
 
@@ -32,10 +33,26 @@ const resolvers = {
       let author = await Author.findOne({ name: args.author })
 
       if (!author) {
-        author = await Author.create({ name: args.author })
+        try {
+          author = await Author.create({ name: args.author })
+        } catch (err) {
+          throw new GraphQLError(err.message ?? 'Failed to create author', {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+            },
+          })
+        }
       }
 
-      return Book.create({ ...args, author })
+      try {
+        return await Book.create({ ...args, author })
+      } catch (err) {
+        throw new GraphQLError(err.message ?? 'Failed to create book', {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+          },
+        })
+      }
     },
     editAuthor: async (root, args) => {
       const author = await Author.findOne({ name: args.name })
