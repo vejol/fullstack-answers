@@ -14,11 +14,22 @@ const typeDefs = /* GraphQL */ `
     id: ID!
   }
 
+  type Token {
+    value: String!
+  }
+
+  type User {
+    username: String!
+    favoriteGenre: String!
+    id: ID!
+  }
+
   type Query {
     allAuthors: [Author!]!
     allBooks(author: String, genre: String): [Book!]!
     authorCount: Int!
     bookCount: Int!
+    me: User
   }
 
   type Mutation {
@@ -28,7 +39,9 @@ const typeDefs = /* GraphQL */ `
       published: Int!
       genres: [String!]!
     ): Book
+    createUser(username: String!, favoriteGenre: String!): User
     editAuthor(name: String!, setBornTo: Int!): Author
+    login(username: String!, password: String!): Token
   }
 `
 
