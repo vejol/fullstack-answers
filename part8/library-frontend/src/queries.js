@@ -15,7 +15,9 @@ export const ALL_BOOKS = gql`
   query {
     allBooks {
       id
-      author
+      author {
+        name
+      }
       published
       title
     }
