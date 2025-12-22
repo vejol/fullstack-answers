@@ -38,9 +38,6 @@ export const ADD_BOOK = gql`
       genres: $genres
     ) {
       id
-      author
-      title
-      published
     }
   }
 `
@@ -49,6 +46,14 @@ export const EDIT_AUTHOR = gql`
   mutation EditAuthor($name: String!, $setBornTo: Int!) {
     editAuthor(name: $name, setBornTo: $setBornTo) {
       id
+    }
+  }
+`
+
+export const LOGIN = gql`
+  mutation Login($username: String!, $password: String!) {
+    login(username: $username, password: $password) {
+      value
     }
   }
 `

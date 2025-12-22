@@ -34,7 +34,7 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
-      <BirthYearForm authors={authors} />
+      {props.isLoggedIn && <BirthYearForm authors={authors} />}
     </div>
   )
 }
