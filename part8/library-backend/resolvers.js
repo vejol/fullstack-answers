@@ -1,9 +1,12 @@
-const jwt = require('jsonwebtoken')
 const { GraphQLError } = require('graphql')
+const { PubSub } = require('graphql-subscriptions')
+const jwt = require('jsonwebtoken')
 
 const Author = require('./models/author')
 const Book = require('./models/book')
 const User = require('./models/user')
+
+const pubsub = new PubSub()
 
 const resolvers = {
   Query: {
@@ -56,8 +59,10 @@ const resolvers = {
         }
       }
 
+      const book = new Book({ ...args, author })
+
       try {
-        return await Book.create({ ...args, author })
+        await book.save()
       } catch (err) {
         throw new GraphQLError(err.message ?? 'Failed to create book', {
           extensions: {
@@ -65,6 +70,10 @@ const resolvers = {
           },
         })
       }
+
+      pubsub.publish('BOOK_ADDED', { bookAdded: book })
+
+      return book
     },
     createUser: async (root, args) => {
       try {
@@ -110,6 +119,11 @@ const resolvers = {
       }
 
       return { value: jwt.sign(userForToken, process.env.JWT_SECRET) }
+    },
+  },
+  Subscription: {
+    bookAdded: {
+      subscribe: () => pubsub.asyncIterableIterator('BOOK_ADDED'),
     },
   },
 }

@@ -43,6 +43,10 @@ const typeDefs = /* GraphQL */ `
     editAuthor(name: String!, setBornTo: Int!): Author
     login(username: String!, password: String!): Token
   }
+
+  type Subscription {
+    bookAdded: Book!
+  }
 `
 
 module.exports = typeDefs
