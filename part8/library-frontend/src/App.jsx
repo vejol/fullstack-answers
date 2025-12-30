@@ -1,15 +1,31 @@
-import { useApolloClient } from '@apollo/client/react'
+import { useApolloClient, useQuery } from '@apollo/client/react'
 import { useState } from 'react'
 
 import Authors from './components/Authors'
 import Books from './components/Books'
 import LoginForm from './components/LoginForm'
 import NewBook from './components/NewBook'
+import Recommendations from './components/Recommendations'
+import { ALL_BOOKS } from './queries'
 
 const App = () => {
   const [page, setPage] = useState('authors')
   const [token, setToken] = useState(localStorage.getItem('library-user-token'))
   const client = useApolloClient()
+  const result = useQuery(ALL_BOOKS)
+
+  if (result.loading) {
+    return <div>loading...</div>
+  }
+
+  const books = result.data.allBooks
+
+  const genres = [
+    ...books.reduce((set, book) => {
+      book.genres.forEach((g) => set.add(g))
+      return set
+    }, new Set()),
+  ]
 
   const onLogout = () => {
     setToken('')
@@ -26,6 +42,7 @@ const App = () => {
         {token ? (
           <>
             <button onClick={() => setPage('add')}>add book</button>
+            <button onClick={() => setPage('recommend')}>recommend</button>
             <button onClick={() => onLogout()}>logout</button>
           </>
         ) : (
@@ -34,11 +51,9 @@ const App = () => {
       </div>
 
       <Authors show={page === 'authors'} isLoggedIn={!!token} />
-
-      <Books show={page === 'books'} />
-
+      <Books show={page === 'books'} genres={genres} />
       <NewBook show={page === 'add'} />
-
+      <Recommendations show={page === 'recommend'} />
       <LoginForm
         show={page === 'login'}
         setToken={setToken}
