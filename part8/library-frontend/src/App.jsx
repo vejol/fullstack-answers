@@ -11,6 +11,7 @@ import LoginForm from './components/LoginForm'
 import NewBook from './components/NewBook'
 import Recommendations from './components/Recommendations'
 import { ALL_BOOKS, BOOK_ADDED } from './queries'
+import { addAuthorToCache, addBookToCache } from './utils/apolloCache'
 
 const App = () => {
   const [page, setPage] = useState('authors')
@@ -22,6 +23,9 @@ const App = () => {
     onData: ({ data }) => {
       const addedBook = data.data.bookAdded
       window.alert(`${addedBook.title} added`)
+
+      addBookToCache(client.cache, addedBook)
+      addAuthorToCache(client.cache, addedBook.author)
     },
   })
 
@@ -39,6 +43,7 @@ const App = () => {
   ]
 
   const onLogout = () => {
+    setPage('authors')
     setToken('')
     localStorage.removeItem('library-user-token')
     client.resetStore()

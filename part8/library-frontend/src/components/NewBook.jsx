@@ -1,6 +1,7 @@
-import { useApolloClient, useMutation } from '@apollo/client/react'
+import { useMutation } from '@apollo/client/react'
 import { useState } from 'react'
-import { ADD_BOOK, ALL_AUTHORS, ALL_BOOKS } from '../queries'
+import { ADD_BOOK, ALL_BOOKS } from '../queries'
+import { addAuthorToCache, addBookToCache } from '../utils/apolloCache'
 
 const NewBook = (props) => {
   const [title, setTitle] = useState('')
@@ -8,10 +9,14 @@ const NewBook = (props) => {
   const [published, setPublished] = useState('')
   const [genre, setGenre] = useState('')
   const [genres, setGenres] = useState([])
-  const client = useApolloClient()
 
   const [addBook] = useMutation(ADD_BOOK, {
-    refetchQueries: [{ query: ALL_AUTHORS }, { query: ALL_BOOKS }],
+    refetchQueries: [{ query: ALL_BOOKS }],
+    update: (cache, response) => {
+      const addedBook = response.data.addBook
+      addBookToCache(cache, addedBook)
+      addAuthorToCache(cache, addedBook.author)
+    },
   })
 
   if (!props.show) {
@@ -23,10 +28,6 @@ const NewBook = (props) => {
 
     await addBook({
       variables: { title, author, published: parseInt(published), genres },
-    })
-
-    await client.refetchQueries({
-      include: [ALL_AUTHORS, ALL_BOOKS],
     })
 
     setTitle('')

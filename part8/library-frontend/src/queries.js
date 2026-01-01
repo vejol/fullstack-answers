@@ -5,7 +5,10 @@ const BOOK_DETAILS = gql`
     genres
     id
     author {
+      id
       name
+      born
+      bookCount
     }
     published
     title
@@ -46,15 +49,11 @@ export const ADD_BOOK = gql`
       published: $published
       genres: $genres
     ) {
-      id
-      genres
-      author {
-        name
-      }
-      published
-      title
+      ...BookDetails
     }
   }
+
+  ${BOOK_DETAILS}
 `
 
 export const EDIT_AUTHOR = gql`
