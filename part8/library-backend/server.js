@@ -16,6 +16,15 @@ const resolvers = require('./resolvers')
 const User = require('./models/user')
 const { createBookCountByAuthorLoader } = require('./loaders/bookCountByAuthor')
 
+const getUserFromAuthHeader = async (auth) => {
+  if (!auth || !auth.startsWith('Bearer ')) {
+    return null
+  }
+
+  const decodedToken = jwt.verify(auth.substring(7), process.env.JWT_SECRET)
+  return User.findById(decodedToken.id)
+}
+
 const startServer = async (port) => {
   const app = express()
   const httpServer = http.createServer(app)
@@ -27,15 +36,6 @@ const startServer = async (port) => {
 
   const schema = makeExecutableSchema({ typeDefs, resolvers })
   const serverCleanup = useServer({ schema }, wsServer)
-
-  const getUserFromAuthHeader = async (auth) => {
-    if (!auth || !auth.startsWith('Bearer ')) {
-      return null
-    }
-
-    const decodedToken = jwt.verify(auth.substring(7), process.env.JWT_SECRET)
-    return User.findById(decodedToken.id)
-  }
 
   const server = new ApolloServer({
     schema,
