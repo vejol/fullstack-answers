@@ -11,7 +11,6 @@ const NewBook = (props) => {
   const [genres, setGenres] = useState([])
 
   const [addBook] = useMutation(ADD_BOOK, {
-    refetchQueries: [{ query: ALL_BOOKS }],
     update: (cache, response) => {
       const addedBook = response.data.addBook
       addBookToCache(cache, addedBook)
