@@ -14,11 +14,9 @@ const styles = StyleSheet.create({
 
 const AppBarTab = ({ title, link }) => {
   return (
-    <Pressable>
-      <Link to={link}>
-        <Text style={styles.label}>{title}</Text>
-      </Link>
-    </Pressable>
+    <Link to={link} component={Pressable}>
+      <Text style={styles.label}>{title}</Text>
+    </Link>
   );
 };
 
