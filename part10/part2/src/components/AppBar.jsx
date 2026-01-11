@@ -8,13 +8,15 @@ const styles = StyleSheet.create({
   container: {
     paddingTop: Constants.statusBarHeight,
     backgroundColor: theme.colors.backgroundDark,
+    flexDirection: 'row',
   },
 });
 
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab title="Repositories" />
+      <AppBarTab title="Repositories" link="/repositories" />
+      <AppBarTab title="Sign in" link="/signin" />
     </View>
   );
 };

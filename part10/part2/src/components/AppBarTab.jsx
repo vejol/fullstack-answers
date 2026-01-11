@@ -1,6 +1,7 @@
-import { Alert, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Text from './Text';
 import theme from '../theme';
+import { Link } from 'react-router-native';
 
 const styles = StyleSheet.create({
   label: {
@@ -11,10 +12,12 @@ const styles = StyleSheet.create({
   },
 });
 
-const AppBarTab = ({ title }) => {
+const AppBarTab = ({ title, link }) => {
   return (
-    <Pressable onPress={() => Alert.alert('You pressed the text!')}>
-      <Text style={styles.label}>{title}</Text>
+    <Pressable>
+      <Link to={link}>
+        <Text style={styles.label}>{title}</Text>
+      </Link>
     </Pressable>
   );
 };

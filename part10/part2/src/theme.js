@@ -6,6 +6,7 @@ const theme = {
     primary: '#0366d6',
     secondary: '#e1e4e8',
     backgroundDark: '#24292e',
+    mainBackground: '#e1e4e8',
   },
   fontSizes: {
     body: 14,
