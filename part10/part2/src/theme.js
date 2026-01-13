@@ -7,6 +7,7 @@ const theme = {
     secondary: '#e1e4e8',
     backgroundDark: '#24292e',
     mainBackground: '#e1e4e8',
+    error: '#d73a4a',
   },
   fontSizes: {
     body: 14,

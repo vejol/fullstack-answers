@@ -1,4 +1,6 @@
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import * as yup from 'yup';
+
 import Text from './Text';
 import { useFormik } from 'formik';
 import theme from '../theme';
@@ -15,6 +17,12 @@ const styles = StyleSheet.create({
     margin: 8,
     paddingLeft: 10,
     color: theme.colors.textPrimary,
+  },
+  textFieldError: {
+    borderColor: theme.colors.error,
+  },
+  errorMessage: {
+    color: theme.colors.error,
   },
   buttonContainer: {
     alignItems: 'center',
@@ -34,13 +42,24 @@ const initialValues = {
   username: '',
 };
 
+const validationSchema = yup.object().shape({
+  username: yup.string().required('Username is required'),
+  password: yup.string().required('Password is required'),
+});
+
+const onSubmit = values => {
+  console.log('values', values);
+};
+
 const SignIn = () => {
   const formik = useFormik({
     initialValues,
-    onSubmit: values => {
-      console.log('values', values);
-    },
+    validationSchema,
+    onSubmit,
   });
+
+  const isUsernameError = formik.touched.username && formik.errors.username;
+  const isPasswordError = formik.touched.password && formik.errors.password;
 
   return (
     <View style={styles.container}>
@@ -48,15 +67,23 @@ const SignIn = () => {
         placeholder="Username"
         value={formik.values.username}
         onChangeText={formik.handleChange('username')}
-        style={styles.textField}
+        onBlur={formik.handleBlur('username')}
+        style={[styles.textField, isUsernameError && styles.textFieldError]}
       />
+      {isUsernameError && (
+        <Text style={styles.errorMessage}>{formik.errors.username}</Text>
+      )}
       <TextInput
         placeholder="Password"
         value={formik.values.password}
         onChangeText={formik.handleChange('password')}
+        onBlur={formik.handleBlur('password')}
         secureTextEntry
-        style={styles.textField}
+        style={[styles.textField, isPasswordError && styles.textFieldError]}
       />
+      {isPasswordError && (
+        <Text style={styles.errorMessage}>{formik.errors.password}</Text>
+      )}
       <Pressable onPress={formik.handleSubmit} style={styles.buttonContainer}>
         <Text style={styles.buttonText}>Sign in</Text>
       </Pressable>
