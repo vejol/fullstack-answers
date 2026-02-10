@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   },
   textField: {
     borderWidth: 1,
-    borderColor: '#999',
+    border: '#999',
     borderRadius: 6,
     margin: 8,
     paddingLeft: 10,
@@ -23,6 +23,8 @@ const styles = StyleSheet.create({
   },
   errorMessage: {
     color: theme.colors.error,
+    paddingLeft: 10,
+    marginBottom: 8,
   },
   buttonContainer: {
     alignItems: 'center',
