@@ -1,9 +1,29 @@
 import { StyleSheet, View } from 'react-native';
-import StatItem from './StatItem';
+import Text from '../Text';
+
+import theme from '../../theme';
 
 const styles = StyleSheet.create({
-  container: { flexDirection: 'row', justifyContent: 'space-evenly' },
+  repositoryStatsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+  },
+  statContainer: {
+    alignItems: 'center',
+  },
+  statValue: {
+    fontWeight: theme.fontWeights.bold,
+  },
 });
+
+const StatItem = ({ label, value }) => {
+  return (
+    <View style={styles.statContainer}>
+      <Text style={styles.statValue}>{value}</Text>
+      <Text>{label}</Text>
+    </View>
+  );
+};
 
 const RepositoryStats = ({ repository }) => {
   const formatValue = value => {
@@ -19,7 +39,7 @@ const RepositoryStats = ({ repository }) => {
   const rating = formatValue(repository.ratingAverage);
 
   return (
-    <View style={styles.container}>
+    <View style={styles.repositoryStatsContainer}>
       <StatItem label={'Stars'} value={stars} />
       <StatItem label={'Forks'} value={forks} />
       <StatItem label={'Reviews'} value={reviews} />

@@ -2,19 +2,17 @@ import { Platform } from 'react-native';
 
 const theme = {
   colors: {
-    textLight: '#ffffffff',
     textPrimary: '#24292e',
     textSecondary: '#586069',
+    textLight: '#ffffffff',
     primary: '#0366d6',
-    secondary: '#e1e4e8',
-    backgroundDark: '#24292e',
+    appBarBackground: '#24292e',
     mainBackground: '#e1e4e8',
     error: '#d73a4a',
   },
   fontSizes: {
     body: 14,
     subheading: 16,
-    heading: 20,
   },
   fonts: {
     main: Platform.select({
