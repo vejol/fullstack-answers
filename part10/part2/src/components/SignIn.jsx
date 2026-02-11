@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
   },
   textField: {
     borderWidth: 1,
-    border: '#999',
     borderRadius: 6,
     margin: 8,
     paddingLeft: 10,

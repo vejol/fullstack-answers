@@ -6,7 +6,6 @@ const theme = {
     textSecondary: '#586069',
     textLight: '#ffffffff',
     primary: '#0366d6',
-    border: '#999',
     appBarBackground: '#24292e',
     mainBackground: '#e1e4e8',
     error: '#d73a4a',
