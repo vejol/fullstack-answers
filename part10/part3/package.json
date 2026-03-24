@@ -10,11 +10,13 @@
     "lint": "expo lint"
   },
   "dependencies": {
+    "@apollo/client": "^4.1.6",
     "@expo/metro-runtime": "~6.1.2",
     "expo": "~54.0.29",
     "expo-constants": "~18.0.12",
     "expo-status-bar": "~3.0.9",
     "formik": "^2.4.9",
+    "graphql": "^16.13.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
