@@ -4,6 +4,7 @@ import * as yup from 'yup';
 import Text from './Text';
 import { useFormik } from 'formik';
 import theme from '../theme';
+import useSignIn from '../hooks/useSignIn';
 
 const styles = StyleSheet.create({
   container: {
@@ -48,11 +49,20 @@ const validationSchema = yup.object().shape({
   password: yup.string().required('Password is required'),
 });
 
-const onSubmit = values => {
-  console.log('values', values);
-};
-
 const SignIn = () => {
+  const [signIn] = useSignIn();
+
+  const onSubmit = async values => {
+    const { username, password } = values;
+
+    try {
+      const { data } = await signIn({ username, password });
+      console.log(data);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   const formik = useFormik({
     initialValues,
     validationSchema,
