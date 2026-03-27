@@ -1,11 +1,15 @@
-import { useMutation } from '@apollo/client/react';
+import { useApolloClient, useMutation } from '@apollo/client/react';
+
 import { SIGN_IN } from '../graphql/mutations';
+import useAuthStorage from '../hooks/useAuthStorage';
 
 const useSignIn = () => {
+  const apolloClient = useApolloClient();
+  const authStorage = useAuthStorage();
   const [mutate, result] = useMutation(SIGN_IN);
 
   const signIn = async ({ username, password }) => {
-    return await mutate({
+    const { data } = await mutate({
       variables: {
         credentials: {
           username,
@@ -13,6 +17,9 @@ const useSignIn = () => {
         },
       },
     });
+
+    await authStorage.setAccessToken(data.authenticate.accessToken);
+    apolloClient.resetStore();
   };
 
   return [signIn, result];
