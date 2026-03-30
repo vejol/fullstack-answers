@@ -11,7 +11,7 @@ class AuthStorage {
   }
 
   async setAccessToken(accessToken) {
-    await AsyncStorage.setItem(this.key, JSON.stringify(accessToken));
+    await AsyncStorage.setItem(this.key, accessToken);
   }
 
   async removeAccessToken() {

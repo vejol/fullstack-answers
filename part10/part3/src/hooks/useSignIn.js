@@ -19,7 +19,7 @@ const useSignIn = () => {
     });
 
     await authStorage.setAccessToken(data.authenticate.accessToken);
-    apolloClient.resetStore();
+    await apolloClient.resetStore();
   };
 
   return [signIn, result];
