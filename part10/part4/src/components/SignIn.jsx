@@ -51,23 +51,7 @@ const validationSchema = yup.object().shape({
   password: yup.string().required('Password is required'),
 });
 
-const SignIn = () => {
-  const navigate = useNavigate();
-  const [signIn] = useSignIn();
-  const [signInError, setSignInError] = useState('');
-
-  const onSubmit = async values => {
-    const { username, password } = values;
-
-    try {
-      await signIn({ username, password });
-      navigate('/');
-    } catch (e) {
-      console.log(e);
-      setSignInError(e.message);
-    }
-  };
-
+export const SignInContainer = ({ onSubmit, signInError }) => {
   const formik = useFormik({
     initialValues,
     validationSchema,
@@ -106,6 +90,26 @@ const SignIn = () => {
       </Pressable>
     </View>
   );
+};
+
+const SignIn = () => {
+  const navigate = useNavigate();
+  const [signIn] = useSignIn();
+  const [signInError, setSignInError] = useState('');
+
+  const onSubmit = async values => {
+    const { username, password } = values;
+
+    try {
+      await signIn({ username, password });
+      navigate('/');
+    } catch (e) {
+      console.log(e);
+      setSignInError(e.message);
+    }
+  };
+
+  return <SignInContainer onSubmit={onSubmit} signInError={signInError} />;
 };
 
 export default SignIn;
