@@ -50,7 +50,7 @@ const ReviewItem = ({ review }) => {
       </View>
       <View style={styles.contentContainer}>
         <Text style={styles.title}>{review.user.username}</Text>
-        <Text>{format(review.createdAt, 'dd.MM.yyyy')}</Text>
+        <Text>{format(review.createdAt, 'dd MMM yyyy')}</Text>
         <Text style={styles.reviewText}>{review.text}</Text>
       </View>
     </View>
