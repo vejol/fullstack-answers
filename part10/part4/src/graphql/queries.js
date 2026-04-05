@@ -20,6 +20,15 @@ export const GET_REPOSITORIES = gql`
   }
 `;
 
+export const GET_REPOSITORY_LINK = gql`
+  query RepositoryLink($id: ID!) {
+    repository(id: $id) {
+      id
+      url
+    }
+  }
+`;
+
 export const GET_ME = gql`
   query {
     me {
