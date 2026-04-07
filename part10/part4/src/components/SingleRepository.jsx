@@ -1,10 +1,10 @@
-import { useLocation, useParams } from 'react-router-native';
+import { useParams } from 'react-router-native';
 import RepositoryItem from './RepositoryItem/RepositoryItem';
 import Text from './Text';
 import { FlatList, StyleSheet, View } from 'react-native';
-import useReviews from '../hooks/useReviews';
 import { format } from 'date-fns';
 import theme from '../theme';
+import useRepository from '../hooks/useRepository';
 
 const styles = StyleSheet.create({
   separator: {
@@ -60,15 +60,24 @@ const ReviewItem = ({ review }) => {
 const ItemSeparator = () => <View style={styles.separator} />;
 
 const SingleRepository = () => {
-  const location = useLocation();
   const { id } = useParams();
-  const { reviews } = useReviews(id);
+  const { repository, loading, error } = useRepository(id);
 
-  const repository = location.state?.repository;
+  if (loading) {
+    return <Text>Loading repository...</Text>;
+  }
+
+  if (error) {
+    return <Text>Error loading repository: {error.message}</Text>;
+  }
 
   if (!repository) {
-    return <Text>Repository data missing</Text>;
+    return <Text>Repository not found</Text>;
   }
+
+  const reviews = repository?.reviews
+    ? repository.reviews.edges.map(edge => edge.node)
+    : [];
 
   return (
     <FlatList

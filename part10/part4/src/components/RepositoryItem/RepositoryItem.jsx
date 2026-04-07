@@ -16,7 +16,7 @@ const RepositoryItem = ({ repository, showGitHubButton }) => {
     <View testID="repositoryItem" style={styles.container}>
       <RepositoryHeader repository={repository} />
       <RepositoryStats repository={repository} />
-      {showGitHubButton && <GitHubButton repository={repository} />}
+      {showGitHubButton && <GitHubButton url={repository.url} />}
     </View>
   );
 };

@@ -1,38 +1,24 @@
 import { gql } from '@apollo/client';
+import { REPOSITORY_BASE_FIELDS } from './fragments';
 
 export const GET_REPOSITORIES = gql`
   query Repositories {
     repositories {
       edges {
         node {
-          description
-          forksCount
-          fullName
-          id
-          language
-          stargazersCount
-          ratingAverage
-          reviewCount
-          ownerAvatarUrl
+          ...repositoryBaseFields
         }
       }
     }
   }
+
+  ${REPOSITORY_BASE_FIELDS}
 `;
 
-export const GET_REPOSITORY_LINK = gql`
-  query RepositoryLink($id: ID!) {
+export const GET_REPOSITORY = gql`
+  query Repository($id: ID!) {
     repository(id: $id) {
-      id
-      url
-    }
-  }
-`;
-
-export const GET_REVIEWS = gql`
-  query Reviews($id: ID!) {
-    repository(id: $id) {
-      id
+      ...repositoryBaseFields
       reviews {
         edges {
           node {
@@ -49,6 +35,8 @@ export const GET_REVIEWS = gql`
       }
     }
   }
+
+  ${REPOSITORY_BASE_FIELDS}
 `;
 
 export const GET_ME = gql`

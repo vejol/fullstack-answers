@@ -3,7 +3,6 @@ import * as Linking from 'expo-linking';
 
 import theme from '../../theme';
 import Text from '../Text';
-import useRepositoryUrl from '../../hooks/useRepositoryUrl';
 
 const styles = StyleSheet.create({
   button: {
@@ -20,8 +19,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const GitHubButton = ({ repository }) => {
-  const { url } = useRepositoryUrl(repository.id);
+const GitHubButton = ({ url }) => {
   return (
     <Pressable
       onPress={async () => await Linking.openURL(url)}

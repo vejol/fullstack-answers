@@ -5,6 +5,7 @@ const useRepositories = () => {
   const { data, loading, error } = useQuery(GET_REPOSITORIES, {
     fetchPolicy: 'cache-and-network',
   });
+
   return { repositories: data?.repositories, loading, error };
 };
 
