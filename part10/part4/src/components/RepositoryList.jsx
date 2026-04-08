@@ -1,40 +1,62 @@
 import { FlatList, View, StyleSheet, Pressable } from 'react-native';
+import { Searchbar } from 'react-native-paper';
 import { Picker } from '@react-native-picker/picker';
 
 import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem/RepositoryItem';
 import { useNavigate } from 'react-router-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useDebouncedCallback } from 'use-debounce';
+import theme from '../theme';
 
 const styles = StyleSheet.create({
   separator: {
     height: 10,
   },
-  pickerContainer: {
+  headerContainer: {
+    backgroundColor: theme.colors.mainBackground,
     justifyContent: 'center',
-    margin: 10,
+    gap: 15,
+    padding: 15,
   },
 });
 
 const ItemSeparator = () => <View style={styles.separator} />;
 
-const RepositoryListHeader = ({ sortOptions, setSortOptions }) => {
+const RepositoryListHeader = ({
+  sortKey,
+  setSortKey,
+  searchKeyword,
+  setSearchKeyword,
+}) => {
+  const [inputValue, setInputValue] = useState(searchKeyword);
+  const debouncedSearch = useDebouncedCallback(value => {
+    setSearchKeyword(value);
+  }, 500);
+
+  const handleSearchChange = value => {
+    setInputValue(value);
+    debouncedSearch(value);
+  };
+
   return (
-    <View style={styles.pickerContainer}>
+    <View style={styles.headerContainer}>
+      <Searchbar
+        placeholder="Search"
+        elevation={5}
+        onChangeText={handleSearchChange}
+        value={inputValue}
+      />
       <Picker
-        // mode="dropdown"
         prompt="Select an item..."
-        selectedValue={sortOptions.orderBy}
-        onValueChange={value =>
-          setSortOptions(prev => ({ ...prev, orderBy: value }))
-        }
+        selectedValue={sortKey}
+        onValueChange={value => {
+          setSortKey(value);
+        }}
       >
-        <Picker.Item label="Latest repositories" value="CREATED_AT" />
-        <Picker.Item
-          label="Highest rated repositories"
-          value="RATING_AVERAGE"
-        />
-        <Picker.Item label="Lowest rated repositories" value="RATING_AVERAGE" />
+        <Picker.Item label="Latest repositories" value="LATEST" />
+        <Picker.Item label="Highest rated repositories" value="HIGHEST" />
+        <Picker.Item label="Lowest rated repositories" value="LOWEST" />
       </Picker>
     </View>
   );
@@ -42,8 +64,10 @@ const RepositoryListHeader = ({ sortOptions, setSortOptions }) => {
 
 export const RepositoryListContainer = ({
   repositories,
-  sortOptions,
-  setSortOptions,
+  sortKey,
+  setSortKey,
+  searchKeyword,
+  setSearchKeyword,
 }) => {
   const navigate = useNavigate();
   const repositoryNodes = repositories
@@ -57,10 +81,13 @@ export const RepositoryListContainer = ({
       keyExtractor={item => item.id}
       ListHeaderComponent={
         <RepositoryListHeader
-          sortOptions={sortOptions}
-          setSortOptions={setSortOptions}
+          sortKey={sortKey}
+          setSortKey={setSortKey}
+          searchKeyword={searchKeyword}
+          setSearchKeyword={setSearchKeyword}
         />
       }
+      stickyHeaderIndices={[0]}
       renderItem={({ item }) => (
         <Pressable
           onPress={() =>
@@ -75,16 +102,27 @@ export const RepositoryListContainer = ({
 };
 
 const RepositoryList = () => {
-  const [sortOptions, setSortOptions] = useState({
-    orderBy: 'CREATED_AT',
-    orderDirection: 'DESC',
-  });
-  const { repositories } = useRepositories(sortOptions);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [sortKey, setSortKey] = useState('LATEST');
+
+  const SORT_OPTIONS = {
+    LATEST: { orderBy: 'CREATED_AT', orderDirection: 'DESC' },
+    HIGHEST: { orderBy: 'RATING_AVERAGE', orderDirection: 'DESC' },
+    LOWEST: { orderBy: 'RATING_AVERAGE', orderDirection: 'ASC' },
+  };
+
+  const { repositories } = useRepositories(
+    SORT_OPTIONS[sortKey],
+    searchKeyword,
+  );
+
   return (
     <RepositoryListContainer
       repositories={repositories}
-      sortOptions={sortOptions}
-      setSortOptions={setSortOptions}
+      sortKey={sortKey}
+      setSortKey={setSortKey}
+      searchKeyword={searchKeyword}
+      setSearchKeyword={setSearchKeyword}
     />
   );
 };
