@@ -64,7 +64,10 @@ const AppBar = () => {
             <AppBarTab label="Sign out" onPress={onSignout} />
           </>
         ) : (
-          <AppBarTab label="Sign in" to="/sign-in" />
+          <>
+            <AppBarTab label="Sign in" to="/sign-in" />
+            <AppBarTab label="Sign up" to="/sign-up" />
+          </>
         )}
       </ScrollView>
     </View>
