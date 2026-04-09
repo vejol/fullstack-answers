@@ -14,3 +14,18 @@ export const REPOSITORY_BASE_FIELDS = gql`
     url
   }
 `;
+
+export const REVIEW_FIELDS = gql`
+  fragment reviewFields on Review {
+    id
+    text
+    rating
+    createdAt
+    user {
+      username
+    }
+    repository {
+      fullName
+    }
+  }
+`;

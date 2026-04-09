@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import { REPOSITORY_BASE_FIELDS } from './fragments';
+import { REPOSITORY_BASE_FIELDS, REVIEW_FIELDS } from './fragments';
 
 export const GET_REPOSITORIES = gql`
   query Repositories(
@@ -30,14 +30,7 @@ export const GET_REPOSITORY = gql`
       reviews {
         edges {
           node {
-            id
-            text
-            rating
-            createdAt
-            user {
-              id
-              username
-            }
+            ...reviewFields
           }
         }
       }
@@ -45,13 +38,23 @@ export const GET_REPOSITORY = gql`
   }
 
   ${REPOSITORY_BASE_FIELDS}
+  ${REVIEW_FIELDS}
 `;
 
 export const GET_ME = gql`
-  query {
+  query Me($withReviews: Boolean = false) {
     me {
       id
       username
+      reviews @include(if: $withReviews) {
+        edges {
+          node {
+            ...reviewFields
+          }
+        }
+      }
     }
   }
+
+  ${REVIEW_FIELDS}
 `;

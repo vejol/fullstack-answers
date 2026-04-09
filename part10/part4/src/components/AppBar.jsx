@@ -4,9 +4,9 @@ import { Link, useNavigate } from 'react-router-native';
 
 import theme from '../theme';
 import Text from './Text';
-import { useApolloClient, useQuery } from '@apollo/client/react';
-import { GET_ME } from '../graphql/queries';
+import { useApolloClient } from '@apollo/client/react';
 import useAuthStorage from '../hooks/useAuthStorage';
+import useCurrentUser from '../hooks/useCurrentUser';
 
 const styles = StyleSheet.create({
   container: {
@@ -44,9 +44,7 @@ const AppBar = () => {
   const authStorage = useAuthStorage();
   const apolloClient = useApolloClient();
   const navigate = useNavigate();
-  const { data } = useQuery(GET_ME);
-
-  const isSignedIn = Boolean(data?.me);
+  const { currentUser } = useCurrentUser();
 
   const onSignout = async () => {
     await authStorage.removeAccessToken();
@@ -58,9 +56,10 @@ const AppBar = () => {
     <View style={styles.container}>
       <ScrollView style={styles.scrollView} horizontal>
         <AppBarTab label="Repositories" to="/" />
-        {isSignedIn ? (
+        {currentUser ? (
           <>
             <AppBarTab label="Create a review" to="/create-review" />
+            <AppBarTab label="My reviews" to="/my-reviews" />
             <AppBarTab label="Sign out" onPress={onSignout} />
           </>
         ) : (

@@ -5,14 +5,12 @@ import { Picker } from '@react-native-picker/picker';
 import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem/RepositoryItem';
 import { useNavigate } from 'react-router-native';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDebouncedCallback } from 'use-debounce';
 import theme from '../theme';
+import ItemSeparator from './ItemSeparator';
 
 const styles = StyleSheet.create({
-  separator: {
-    height: 10,
-  },
   headerContainer: {
     backgroundColor: theme.colors.mainBackground,
     justifyContent: 'center',
@@ -20,8 +18,6 @@ const styles = StyleSheet.create({
     padding: 15,
   },
 });
-
-const ItemSeparator = () => <View style={styles.separator} />;
 
 const RepositoryListHeader = ({
   sortKey,
