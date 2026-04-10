@@ -20,7 +20,8 @@ const styles = StyleSheet.create({
     color: theme.colors.textLight,
     fontSize: theme.fontSizes.subheading,
     fontWeight: theme.fontWeights.bold,
-    margin: 20,
+    padding: 20,
+    paddingRight: 10,
   },
 });
 

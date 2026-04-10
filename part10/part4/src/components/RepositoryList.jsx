@@ -85,11 +85,7 @@ export const RepositoryListContainer = ({
       }
       stickyHeaderIndices={[0]}
       renderItem={({ item }) => (
-        <Pressable
-          onPress={() =>
-            navigate(`/repository/${item.id}`, { state: { repository: item } })
-          }
-        >
+        <Pressable onPress={() => navigate(`/repository/${item.id}`)}>
           <RepositoryItem repository={item} />
         </Pressable>
       )}

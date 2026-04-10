@@ -22,10 +22,10 @@ const styles = StyleSheet.create({
     color: theme.colors.textPrimary,
   },
   textFieldError: {
-    borderColor: theme.colors.error,
+    borderColor: theme.colors.danger,
   },
   errorMessage: {
-    color: theme.colors.error,
+    color: theme.colors.danger,
     paddingLeft: 10,
     marginBottom: 8,
   },
