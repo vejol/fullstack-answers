@@ -3,11 +3,15 @@ import { REPOSITORY_BASE_FIELDS, REVIEW_FIELDS } from './fragments';
 
 export const GET_REPOSITORIES = gql`
   query Repositories(
+    $first: Int
+    $after: String
     $orderBy: AllRepositoriesOrderBy
     $orderDirection: OrderDirection
     $searchKeyword: String
   ) {
     repositories(
+      first: $first
+      after: $after
       orderBy: $orderBy
       orderDirection: $orderDirection
       searchKeyword: $searchKeyword
@@ -16,6 +20,12 @@ export const GET_REPOSITORIES = gql`
         node {
           ...repositoryBaseFields
         }
+        cursor
+      }
+      pageInfo {
+        endCursor
+        startCursor
+        hasNextPage
       }
     }
   }
@@ -24,14 +34,20 @@ export const GET_REPOSITORIES = gql`
 `;
 
 export const GET_REPOSITORY = gql`
-  query Repository($id: ID!) {
+  query Repository($first: Int, $after: String, $id: ID!) {
     repository(id: $id) {
       ...repositoryBaseFields
-      reviews {
+      reviews(first: $first, after: $after) {
         edges {
           node {
             ...reviewFields
           }
+          cursor
+        }
+        pageInfo {
+          endCursor
+          startCursor
+          hasNextPage
         }
       }
     }

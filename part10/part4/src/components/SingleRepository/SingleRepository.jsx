@@ -9,18 +9,17 @@ import ReviewItem from './ReviewItem';
 
 const SingleRepository = () => {
   const { id } = useParams();
-  const { repository, loading, error } = useRepository(id);
+  const { repository, loading, fetchMore, error } = useRepository({
+    first: 10,
+    id,
+  });
 
-  if (loading) {
+  if (loading && !repository) {
     return <Text>Loading repository...</Text>;
   }
 
   if (error) {
     return <Text>Error loading repository: {error.message}</Text>;
-  }
-
-  if (!repository) {
-    return <Text>Repository not found</Text>;
   }
 
   const reviews = repository?.reviews
@@ -34,13 +33,15 @@ const SingleRepository = () => {
         <ReviewItem review={item} title={item.user.username} />
       )}
       keyExtractor={({ id }) => id}
-      ListHeaderComponent={() => (
+      ListHeaderComponent={
         <>
           <RepositoryItem repository={repository} showGitHubButton />
           <ItemSeparator />
         </>
-      )}
+      }
       ItemSeparatorComponent={ItemSeparator}
+      onEndReached={() => fetchMore}
+      onEndReachedThreshold={0.5}
     />
   );
 };

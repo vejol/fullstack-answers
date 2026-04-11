@@ -60,6 +60,7 @@ const RepositoryListHeader = ({
 
 export const RepositoryListContainer = ({
   repositories,
+  onEndReached,
   sortKey,
   setSortKey,
   searchKeyword,
@@ -89,6 +90,8 @@ export const RepositoryListContainer = ({
           <RepositoryItem repository={item} />
         </Pressable>
       )}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.5}
     />
   );
 };
@@ -103,14 +106,16 @@ const RepositoryList = () => {
     LOWEST: { orderBy: 'RATING_AVERAGE', orderDirection: 'ASC' },
   };
 
-  const { repositories } = useRepositories(
-    SORT_OPTIONS[sortKey],
+  const { repositories, fetchMore } = useRepositories({
+    first: 10,
+    ...SORT_OPTIONS[sortKey],
     searchKeyword,
-  );
+  });
 
   return (
     <RepositoryListContainer
       repositories={repositories}
+      onEndReached={fetchMore}
       sortKey={sortKey}
       setSortKey={setSortKey}
       searchKeyword={searchKeyword}
