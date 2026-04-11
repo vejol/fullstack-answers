@@ -6,7 +6,7 @@ import useRepositories from '../hooks/useRepositories';
 import RepositoryItem from './RepositoryItem/RepositoryItem';
 import { useNavigate } from 'react-router-native';
 import { useState } from 'react';
-import { useDebouncedCallback } from 'use-debounce';
+import { useDebounce, useDebouncedCallback } from 'use-debounce';
 import theme from '../theme';
 import ItemSeparator from './ItemSeparator';
 
@@ -25,23 +25,13 @@ const RepositoryListHeader = ({
   searchKeyword,
   setSearchKeyword,
 }) => {
-  const [inputValue, setInputValue] = useState(searchKeyword);
-  const debouncedSearch = useDebouncedCallback(value => {
-    setSearchKeyword(value);
-  }, 500);
-
-  const handleSearchChange = value => {
-    setInputValue(value);
-    debouncedSearch(value);
-  };
-
   return (
     <View style={styles.headerContainer}>
       <Searchbar
         placeholder="Search"
         elevation={5}
-        onChangeText={handleSearchChange}
-        value={inputValue}
+        onChangeText={setSearchKeyword}
+        value={searchKeyword}
       />
       <Picker
         prompt="Select an item..."
@@ -99,6 +89,7 @@ export const RepositoryListContainer = ({
 const RepositoryList = () => {
   const [searchKeyword, setSearchKeyword] = useState('');
   const [sortKey, setSortKey] = useState('LATEST');
+  const [debouncedSearchKeyword] = useDebounce(searchKeyword, 500);
 
   const SORT_OPTIONS = {
     LATEST: { orderBy: 'CREATED_AT', orderDirection: 'DESC' },
@@ -109,7 +100,7 @@ const RepositoryList = () => {
   const { repositories, fetchMore } = useRepositories({
     first: 10,
     ...SORT_OPTIONS[sortKey],
-    searchKeyword,
+    searchKeyword: debouncedSearchKeyword,
   });
 
   return (
