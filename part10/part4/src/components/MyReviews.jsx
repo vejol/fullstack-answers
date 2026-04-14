@@ -65,11 +65,11 @@ const MyReviews = () => {
   };
 
   if (loading) {
-    return <Text>Loading repository...</Text>;
+    return <Text>Loading reviews...</Text>;
   }
 
   if (error) {
-    return <Text>Error loading repository: {error.message}</Text>;
+    return <Text>Error loading reviews: {error.message}</Text>;
   }
 
   if (!currentUser) {
@@ -77,6 +77,10 @@ const MyReviews = () => {
   }
 
   const reviews = currentUser.reviews.edges.map(edge => edge.node);
+
+  if (reviews.length === 0) {
+    return <Text>{"You haven't reviewed any repositories yet."}</Text>;
+  }
 
   return (
     <FlatList
