@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import * as yup from 'yup';
 
 import Text from './Text';
@@ -38,6 +38,9 @@ const styles = StyleSheet.create({
   buttonText: {
     color: 'white',
     fontWeight: theme.fontWeights.bold,
+  },
+  buttonDisabled: {
+    opacity: 0.8,
   },
 });
 
@@ -85,8 +88,17 @@ export const SignInContainer = ({ onSubmit, signInError }) => {
       {isPasswordError && (
         <Text style={styles.errorMessage}>{formik.errors.password}</Text>
       )}
-      <Pressable onPress={formik.handleSubmit} style={styles.buttonContainer}>
-        <Text style={styles.buttonText}>Sign in</Text>
+      <Pressable
+        onPress={formik.handleSubmit}
+        disabled={formik.isSubmitting}
+        style={[
+          styles.buttonContainer,
+          formik.isSubmitting && styles.buttonDisabled,
+        ]}
+      >
+        <Text style={styles.buttonText}>
+          {formik.isSubmitting ? 'Signing in...' : 'Sign in'}
+        </Text>
       </Pressable>
     </View>
   );
@@ -97,11 +109,12 @@ const SignIn = () => {
   const [signIn] = useSignIn();
   const [signInError, setSignInError] = useState('');
 
-  const onSubmit = async values => {
-    const { username, password } = values;
+  const onSubmit = async credentials => {
+    Keyboard.dismiss();
+    setSignInError('');
 
     try {
-      await signIn({ username, password });
+      await signIn(credentials);
       navigate('/');
     } catch (e) {
       console.log(e);

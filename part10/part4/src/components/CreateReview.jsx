@@ -39,6 +39,9 @@ const styles = StyleSheet.create({
     color: 'white',
     fontWeight: theme.fontWeights.bold,
   },
+  buttonDisabled: {
+    opacity: 0.8,
+  },
 });
 
 const initialValues = {
@@ -60,14 +63,12 @@ const CreateReview = () => {
   const [submitError, setSubmitError] = useState('');
 
   const onSubmit = async values => {
-    const { ownerName, repositoryName, rating, text } = values;
+    setSubmitError('');
 
     try {
       const id = await createReview({
-        ownerName,
-        repositoryName,
-        rating: parseInt(rating),
-        text,
+        ...values,
+        rating: parseInt(values.rating),
       });
       navigate(`/repository/${id}`);
     } catch (e) {
@@ -134,8 +135,17 @@ const CreateReview = () => {
         style={[styles.textField]}
         multiline={true}
       />
-      <Pressable onPress={formik.handleSubmit} style={styles.buttonContainer}>
-        <Text style={styles.buttonText}>Create a review</Text>
+      <Pressable
+        onPress={formik.handleSubmit}
+        disabled={formik.isSubmitting}
+        style={[
+          styles.buttonContainer,
+          formik.isSubmitting && styles.buttonDisabled,
+        ]}
+      >
+        <Text style={styles.buttonText}>
+          {formik.isSubmitting ? 'Creating a review...' : 'Create a review'}
+        </Text>
       </Pressable>
     </View>
   );
