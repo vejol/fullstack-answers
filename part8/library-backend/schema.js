@@ -42,6 +42,7 @@ const typeDefs = /* GraphQL */ `
     createUser(username: String!, favoriteGenre: String!): User
     editAuthor(name: String!, setBornTo: Int!): Author
     login(username: String!, password: String!): Token
+    _resetDatabase: Boolean
   }
 
   type Subscription {
